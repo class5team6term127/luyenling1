@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linguistics 1 — Theory Review Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="brand">
+        <span class="brand-badge">LING 1</span>
+        <div>
+          <h1>Linguistics 1 Theory Review</h1>
+          <p class="subtitle">Phonetics &amp; Phonology • Morphology • Grammatical Categories • Syntax</p>
+        </div>
+      </div>
+      <div class="stats-pill" id="global-stats">
+        <span>Session Score: <strong id="session-score">0 / 0</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Mode & Topic Controls -->
+    <section class="controls-card">
+      <div class="mode-tabs" role="tablist">
+        <button class="mode-btn active" data-mode="tf" role="tab" aria-selected="true">
+          True – False Statements
+        </button>
+        <button class="mode-btn" data-mode="match" role="tab" aria-selected="false">
+          Match Term &amp; Definition
+        </button>
+      </div>
+
+      <div class="filter-row">
+        <div class="topic-pills" id="topic-pills">
+          <button class="pill active" data-topic="all">All Topics</button>
+          <button class="pill" data-topic="phonetics">Phonetics &amp; Phonology</button>
+          <button class="pill" data-topic="morphology">Morphology</button>
+          <button class="pill" data-topic="categories">Word Classes &amp; Categories</button>
+          <button class="pill" data-topic="syntax">Syntax (Phrases &amp; Clauses)</button>
+        </div>
+
+        <div class="action-controls">
+          <select id="batch-select" class="select-input" title="Number of questions">
+            <option value="10">10 questions / round</option>
+            <option value="20" selected>20 questions / round</option>
+            <option value="all">All questions</option>
+          </select>
+          <button id="restart-btn" class="btn-outline">Shuffle &amp; Restart</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUE / FALSE SECTION -->
+    <section id="tf-section" class="workspace">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="tf-progress-text">Question 1 of 20</span>
+          <span id="tf-topic-badge" class="topic-tag">Phonetics &amp; Phonology</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="tf-progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="quiz-card" id="tf-card">
+        <p class="prompt-label">Indicate whether the following statement is True or False:</p>
+        <h2 class="statement-text" id="tf-statement">Loading statement...</h2>
+
+        <div class="tf-buttons">
+          <button class="tf-choice" id="btn-true" data-answer="true">TRUE</button>
+          <button class="tf-choice" id="btn-false" data-answer="false">FALSE</button>
+        </div>
+
+        <div class="feedback-box hidden" id="tf-feedback">
+          <div class="feedback-header" id="tf-feedback-title"></div>
+          <p class="feedback-text" id="tf-explanation"></p>
+          <button class="btn-primary" id="tf-next-btn">Next Statement →</button>
+        </div>
+      </div>
+
+      <!-- Summary Card -->
+      <div class="summary-card hidden" id="tf-summary">
+        <h2>Round Complete!</h2>
+        <div class="summary-score" id="tf-final-score">0 / 0</div>
+        <p class="summary-msg" id="tf-summary-msg"></p>
+        <div class="summary-actions">
+          <button class="btn-primary" id="tf-retry-wrong-btn">Review Mistakes Only</button>
+          <button class="btn-outline" id="tf-new-round-btn">Start New Round</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATCHING SECTION -->
+    <section id="match-section" class="workspace hidden">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="match-round-text">Round 1</span>
+          <span id="match-status-text">Matched: 0 / 6 • Mistakes: 0</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="match-progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="prompt-label">Match each linguistic term on the left with its correct definition on the right:</p>
+        <div class="match-grid">
+          <div class="match-col">
+            <h3 class="col-title">Terms</h3>
+            <div class="match-list" id="terms-list"></div>
+          </div>
+          <div class="match-col">
+            <h3 class="col-title">Definitions</h3>
+            <div class="match-list" id="defs-list"></div>
+          </div>
+        </div>
+
+        <div class="match-footer hidden" id="match-round-complete">
+          <div class="round-done-banner">
+            <span id="match-done-msg">Great job! All pairs matched.</span>
+            <button class="btn-primary" id="match-next-round-btn">Next Set of Pairs →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Introduction to Linguistics 1 • ULIS – VNU Revision Hub</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
