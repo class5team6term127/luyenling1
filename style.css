@@ -109,18 +109,16 @@ body {
 }
 
 .mode-tabs {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 10px;
-  flex-wrap: wrap;
 }
 
 .mode-btn {
-  flex: 1;
-  min-width: 200px;
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 600;
-  padding: 12px 18px;
+  padding: 12px 14px;
   border-radius: 10px;
   border: 1.5px solid var(--border);
   background: var(--bg);
@@ -186,15 +184,31 @@ body {
   gap: 10px;
 }
 
+/* Custom Select with Chevron shifted neatly to the left */
 .select-input {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
   font-family: inherit;
   font-size: 0.84rem;
-  padding: 8px 12px;
+  font-weight: 500;
+  padding: 8px 38px 8px 14px;
   border-radius: 9px;
-  border: 1px solid var(--border);
-  background: var(--bg);
+  border: 1.5px solid var(--border);
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231E1B2E' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 14px;
   color: var(--text);
   cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.select-input:hover,
+.select-input:focus {
+  outline: none;
+  border-color: var(--primary);
 }
 
 /* Workspace */
@@ -260,7 +274,7 @@ body {
 }
 
 .statement-text {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 600;
   color: var(--text);
   margin-bottom: 24px;
@@ -297,17 +311,63 @@ body {
   cursor: default;
 }
 
-.tf-choice.correct {
+.tf-choice.correct,
+.mcq-option.correct {
   border-color: var(--success);
   background: var(--success-bg);
   color: var(--success);
 }
 
-.tf-choice.wrong {
+.tf-choice.wrong,
+.mcq-option.wrong {
   border-color: var(--error);
   background: var(--error-bg);
   color: var(--error);
 }
+
+/* Multiple Choice Options */
+.mcq-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.mcq-option {
+  font-family: inherit;
+  text-align: left;
+  font-size: 0.94rem;
+  font-weight: 500;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.45;
+  transition: all 0.15s ease;
+}
+
+.mcq-option:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+.mcq-option:disabled {
+  cursor: default;
+}
+
+.mcq-key {
+  font-weight: 700;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.mcq-option.correct .mcq-key { color: var(--success); }
+.mcq-option.wrong .mcq-key { color: var(--error); }
 
 /* Feedback Box */
 .feedback-box {
@@ -506,10 +566,12 @@ body {
 }
 
 @media (max-width: 720px) {
-  .match-grid {
+  .mode-tabs {
     grid-template-columns: 1fr;
   }
-  .tf-buttons {
+  .match-grid,
+  .tf-buttons,
+  .mcq-options {
     grid-template-columns: 1fr;
   }
   .quiz-card {

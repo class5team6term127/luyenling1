@@ -16,7 +16,7 @@
         <span class="brand-badge">LING 1</span>
         <div>
           <h1>Linguistics 1 Theory Review</h1>
-          <p class="subtitle">Phonetics &amp; Phonology • Morphology • Grammatical Categories • Syntax</p>
+          <p class="subtitle">Phonetics &amp; Phonology • Morphology • Word Classes &amp; Categories • Syntax</p>
         </div>
       </div>
       <div class="stats-pill" id="global-stats">
@@ -30,10 +30,13 @@
     <section class="controls-card">
       <div class="mode-tabs" role="tablist">
         <button class="mode-btn active" data-mode="tf" role="tab" aria-selected="true">
-          True – False Statements
+          True – False
         </button>
         <button class="mode-btn" data-mode="match" role="tab" aria-selected="false">
           Match Term &amp; Definition
+        </button>
+        <button class="mode-btn" data-mode="mcq" role="tab" aria-selected="false">
+          Multiple Choice (Applied)
         </button>
       </div>
 
@@ -85,7 +88,6 @@
         </div>
       </div>
 
-      <!-- Summary Card -->
       <div class="summary-card hidden" id="tf-summary">
         <h2>Round Complete!</h2>
         <div class="summary-score" id="tf-final-score">0 / 0</div>
@@ -127,6 +129,42 @@
             <span id="match-done-msg">Great job! All pairs matched.</span>
             <button class="btn-primary" id="match-next-round-btn">Next Set of Pairs →</button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MULTIPLE CHOICE (APPLIED) SECTION -->
+    <section id="mcq-section" class="workspace hidden">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="mcq-progress-text">Question 1 of 20</span>
+          <span id="mcq-topic-badge" class="topic-tag">Morphology</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="mcq-progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="quiz-card" id="mcq-card">
+        <p class="prompt-label" id="mcq-category-label">Choose the best answer:</p>
+        <h2 class="statement-text" id="mcq-question">Loading question...</h2>
+
+        <div class="mcq-options" id="mcq-options"></div>
+
+        <div class="feedback-box hidden" id="mcq-feedback">
+          <div class="feedback-header" id="mcq-feedback-title"></div>
+          <p class="feedback-text" id="mcq-explanation"></p>
+          <button class="btn-primary" id="mcq-next-btn">Next Question →</button>
+        </div>
+      </div>
+
+      <div class="summary-card hidden" id="mcq-summary">
+        <h2>Round Complete!</h2>
+        <div class="summary-score" id="mcq-final-score">0 / 0</div>
+        <p class="summary-msg" id="mcq-summary-msg"></p>
+        <div class="summary-actions">
+          <button class="btn-primary" id="mcq-retry-wrong-btn">Review Mistakes Only</button>
+          <button class="btn-outline" id="mcq-new-round-btn">Start New Round</button>
         </div>
       </div>
     </section>

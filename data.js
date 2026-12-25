@@ -117,6 +117,12 @@ const TF_DATA = [
   },
   {
     "topic": "phonetics",
+    "statement": "While phonemes are limited in number (44 in RP), allophones in actual speech are countless.",
+    "answer": true,
+    "explanation": "True. Phonemes are a finite set of abstract units, whereas allophones are concrete speech realizations that vary endlessly by context."
+  },
+  {
+    "topic": "phonetics",
     "statement": "Substituting one allophone for another changes both the pronunciation and the meaning of a word.",
     "answer": false,
     "explanation": "False. Substituting allophones only changes the pronunciation of the SAME word; substituting phonemes changes the meaning."
@@ -126,6 +132,12 @@ const TF_DATA = [
     "statement": "The words 'knight' and 'night' form a minimal pair in English.",
     "answer": false,
     "explanation": "False. They are homophones with identical pronunciation (/naɪt/). Minimal pairs must differ by exactly one phoneme in the same position."
+  },
+  {
+    "topic": "phonetics",
+    "statement": "The words 'sight' (/saɪt/) and 'tight' (/taɪt/) form a minimal pair proving /s/ and /t/ are distinct phonemes.",
+    "answer": true,
+    "explanation": "True. They differ by only one phoneme in the identical word-initial position and have different meanings."
   },
   {
     "topic": "phonetics",
@@ -141,6 +153,12 @@ const TF_DATA = [
   },
   {
     "topic": "phonetics",
+    "statement": "A syllabic consonant (such as /l/ in 'apple' or /n/ in 'button') can function as the nucleus of a syllable in place of a vowel.",
+    "answer": true,
+    "explanation": "True. Consonants like /l, n, m, ŋ/ can occasionally serve as the whole syllable nucleus (e.g., button /ˈbʌtn̩/, apple /ˈæpl̩/)."
+  },
+  {
+    "topic": "phonetics",
     "statement": "According to English phonotactic restrictions, a syllable can begin with up to four consonants.",
     "answer": false,
     "explanation": "False. No English word begins with more than THREE consonants (max onset = 3; max coda = 4)."
@@ -150,6 +168,12 @@ const TF_DATA = [
     "statement": "According to the Maximum Onset Principle, the word 'extra' (/ekstrə/) is divided as ek.strə.",
     "answer": true,
     "explanation": "True. Assigning 'str-' to the right-hand syllable maximizes the legal 3-consonant onset and avoids ending the first syllable in a short vowel."
+  },
+  {
+    "topic": "phonetics",
+    "statement": "Ambisyllabicity occurs when a single consonant functions as both the coda of the first syllable and the onset of the second syllable.",
+    "answer": true,
+    "explanation": "True. For example, intervocalic /r/ in 'carry' or 'berry' is ambisyllabic."
   },
   {
     "topic": "phonetics",
@@ -165,21 +189,51 @@ const TF_DATA = [
   },
   {
     "topic": "phonetics",
-    "statement": "A falling tone usually indicates questioning, lack of finality, or continuation after listing.",
+    "statement": "English is a tone language like Vietnamese, where changing the pitch on a single syllable creates a completely different lexical word.",
     "answer": false,
-    "explanation": "False. A falling tone indicates finality, conclusion, or affirmation. Rising tones indicate questioning or continuation."
+    "explanation": "False. Vietnamese is a TONE language (ba – bà – bá = different words), whereas English is an INTONATION language (pitch conveys attitude, focus, or sentence type)."
   },
   {
     "topic": "phonetics",
-    "statement": "A falling-rising intonation pattern typically expresses skepticism, reservation, or querulousness.",
+    "statement": "A falling tone usually indicates questioning, lack of finality, or continuation after listing.",
+    "answer": false,
+    "explanation": "False. A falling tone indicates finality, assertion, or definiteness. Rising tones indicate Y/N questions, listing, or continuation."
+  },
+  {
+    "topic": "phonetics",
+    "statement": "A falling-rising intonation pattern typically expresses skepticism, doubt, hesitation, or reservation.",
     "answer": true,
-    "explanation": "True. Falling-rising signals skepticism/reservation; rising-falling signals finality with added emotion."
+    "explanation": "True. Falling-rising signals doubt/hesitation/skepticism; rising-falling signals finality with strong emotion."
+  },
+  {
+    "topic": "phonetics",
+    "statement": "Dividing 'He washed and fed the dog' into one vs. two tone groups can change how information units are grouped.",
+    "answer": true,
+    "explanation": "True. Each tone group (intonation phrase) represents a distinct unit of information with its own tonic syllable."
+  },
+  {
+    "topic": "phonetics",
+    "statement": "In neutral sentences, the tonic syllable is typically the stressed syllable of the final content word.",
+    "answer": true,
+    "explanation": "True. Unless contrastive focus shifts it earlier, the tonic syllable (where the major pitch change starts) lands on the last content word."
+  },
+  {
+    "topic": "phonetics",
+    "statement": "A consonant cluster like /smk-/ is a permissible word-initial onset in English.",
+    "answer": false,
+    "explanation": "False. While 3-consonant clusters like /spl-/, /spr-/, /str-/, /skr-/ are legal in English, /smk-/ violates English phonotactics."
   },
   {
     "topic": "morphology",
     "statement": "A morpheme is the smallest meaningful unit in a language and cannot be further subdivided into smaller meaningful units.",
     "answer": true,
     "explanation": "True. Morphemes are internally indivisible, internally stable, and externally transportable."
+  },
+  {
+    "topic": "morphology",
+    "statement": "The sentences 'The hunter tracks the tiger' and 'A hunter tracked a tiger' share the same lexical words but differ in grammatical meaning.",
+    "answer": true,
+    "explanation": "True. Lexical meaning carries content (hunter, track, tiger), while grammatical meaning (-s, -ed, a, the) structures the scene."
   },
   {
     "topic": "morphology",
@@ -195,6 +249,18 @@ const TF_DATA = [
   },
   {
     "topic": "morphology",
+    "statement": "Derivational affixes create new words (changing lexical meaning), whereas inflectional affixes create new grammatical forms of the same word.",
+    "answer": true,
+    "explanation": "True. E.g., teach → teacher (derivational = new word) vs. teacher → teachers (inflectional = plural form of the same word)."
+  },
+  {
+    "topic": "morphology",
+    "statement": "A circumfix attaches simultaneously to both the beginning and the end of a root, as in 'enlighten' (en- + light + -en).",
+    "answer": true,
+    "explanation": "True. Alongside prefixes and suffixes, circumfixes surround a root (e.g., en-light-en)."
+  },
+  {
+    "topic": "morphology",
     "statement": "A free morph is always a root morpheme and can stand by itself as a single word.",
     "answer": true,
     "explanation": "True. Free morphs stand alone as independent words and carry principal lexical or grammatical meaning."
@@ -203,7 +269,7 @@ const TF_DATA = [
     "topic": "morphology",
     "statement": "Roots in English are always free morphs and can never be bound.",
     "answer": false,
-    "explanation": "False. Roots are occasionally bound morphs (bound roots), such as -vert (convert), -mit (transmit), and -ceive (receive)."
+    "explanation": "False. Roots are occasionally bound morphs (bound roots), such as -vert (convert/subvert), -mit (permit/submit), and -ceive (receive)."
   },
   {
     "topic": "morphology",
@@ -261,15 +327,21 @@ const TF_DATA = [
   },
   {
     "topic": "morphology",
-    "statement": "The words 'flip-flop', 'zig-zag', and 'wishy-washy' are examples of rhyme reduplication.",
+    "statement": "The words 'flip-flop', 'tick-tock', and 'wishy-washy' are examples of rhyme reduplication.",
     "answer": false,
     "explanation": "False. They are ABLAUT reduplication (vowels alternate while consonants stay identical). Rhyme reduplication changes consonants (e.g., roly-poly)."
   },
   {
     "topic": "morphology",
+    "statement": "The word 'fifty-fifty' is an example of exact reduplication.",
+    "answer": true,
+    "explanation": "True. Exact reduplication repeats the exact form without phonological change (e.g., papa, mama, so-so, fifty-fifty)."
+  },
+  {
+    "topic": "morphology",
     "statement": "Conversion (function shift) changes the part of speech of a word by adding a zero derivational suffix.",
     "answer": true,
-    "explanation": "True. Conversion shifts a word's class without adding an overt affix (e.g., 'bottle' N → 'to bottle' V)."
+    "explanation": "True. Conversion shifts a word's class without adding an overt affix (e.g., 'shoulder' N → 'to shoulder' V; 'down' Particle → 'to down' V)."
   },
   {
     "topic": "morphology",
@@ -315,9 +387,51 @@ const TF_DATA = [
   },
   {
     "topic": "morphology",
-    "statement": "Acronyms are pronounced as individual letters (e.g., a.m., B.C.), whereas initialisms are pronounced as whole words (e.g., NATO, radar).",
+    "statement": "Acronyms are pronounced as individual letters (e.g., COD, KPI, B.C.), whereas initialisms are pronounced as whole words (e.g., IELTS, NATO, SIM).",
     "answer": false,
-    "explanation": "False. It is the reverse: ACRONYMS are pronounced as words (NATO, radar), while INITIALISMS are pronounced letter by letter (a.m., B.C.)."
+    "explanation": "False. It is the reverse: ACRONYMS are pronounced as words (IELTS, NATO, SIM, laser), while INITIALISMS are pronounced letter by letter (COD, KPI, B.C.)."
+  },
+  {
+    "topic": "morphology",
+    "statement": "With literary coinages (such as Shakespeare's 'dwindle' or Milton's 'oblivious'), it is often difficult to tell whether the author invented the word or was simply the first to record it in writing.",
+    "answer": true,
+    "explanation": "True. Historical records only show the earliest surviving written attestation, not necessarily the moment of invention."
+  },
+  {
+    "topic": "morphology",
+    "statement": "In 'to down a drink' and 'to up the price', particles have undergone function shift (conversion) into verbs.",
+    "answer": true,
+    "explanation": "True. Particle → Verb is one of the recognized types of conversion/function shift."
+  },
+  {
+    "topic": "categories",
+    "statement": "There is a strict one-to-one relationship between the linguistic world (e.g., tense, grammatical gender) and the real world (e.g., physical time, biological sex).",
+    "answer": false,
+    "explanation": "False. There is NO 1-to-1 relationship: past tense doesn't always mean past time (e.g., 'had better', 2nd conditional), and French assigns gender to sexless objects like 'table'."
+  },
+  {
+    "topic": "categories",
+    "statement": "Grammatical categories in English can be expressed through three main means: inflection, periphrasis (function words/phrases), and word order.",
+    "answer": true,
+    "explanation": "True. E.g., 'The Queen's arrival' (inflection), 'The arrival of the Queen' (periphrasis), and 'The dog bit Bao' vs. 'Bao bit the dog' (word order)."
+  },
+  {
+    "topic": "categories",
+    "statement": "In 'The dog bit Bao' versus 'Bao bit the dog', word order is the grammatical means that distinguishes subjective (nominative) case from objective case.",
+    "answer": true,
+    "explanation": "True. Because English nouns lack distinct subject/object case endings, word order signals who is the subject and who is the object."
+  },
+  {
+    "topic": "categories",
+    "statement": "The eight traditional word classes include four content word classes (Noun, Verb, Adjective, Adverb) and four function word classes (Pronoun, Preposition, Conjunction, Determiner).",
+    "answer": true,
+    "explanation": "True. Content words belong to open classes; function words belong to closed classes."
+  },
+  {
+    "topic": "categories",
+    "statement": "Determiners include four main subtypes: articles (a/an/the), quantifiers (some/every/both), demonstratives (this/these), and possessives (my/our/his).",
+    "answer": true,
+    "explanation": "True. All four subtypes precede nouns to specify or delimit their reference."
   },
   {
     "topic": "categories",
@@ -357,6 +471,12 @@ const TF_DATA = [
   },
   {
     "topic": "categories",
+    "statement": "A noun is said to be definite when the speaker believes the hearer can identify the referent.",
+    "answer": true,
+    "explanation": "True. Definite ('the') = hearer can identify; Indefinite ('a/an') = referent is novel or unfamiliar to the hearer."
+  },
+  {
+    "topic": "categories",
     "statement": "The definite article 'the' is used for a referent that is novel, unfamiliar, or mentioned for the first time.",
     "answer": false,
     "explanation": "False. 'The' denotes a known/familiar/identified referent; 'a/an' (indefinite) denotes a novel or unfamiliar referent."
@@ -389,13 +509,19 @@ const TF_DATA = [
     "topic": "categories",
     "statement": "The past tense in English is only ever used to denote events that happened in past time.",
     "answer": false,
-    "explanation": "False. Past tense can also be used non-temporally for politeness ('I wanted to ask...') or for hypothetical/unreal situations ('If I knew...')."
+    "explanation": "False. Past tense can also be used non-temporally for politeness ('Could you help me?', 'I wanted to ask...') or for hypothetical/unreal situations ('If I knew...')."
   },
   {
     "topic": "categories",
-    "statement": "The progressive aspect (be + present participle) presents an action as ongoing, in progress, and incomplete.",
+    "statement": "In 'past continuous', 'past' indicates tense while 'continuous' indicates aspect.",
     "answer": true,
-    "explanation": "True. It can denote a continuous activity, a repeated activity, or a process leading up to an endpoint."
+    "explanation": "True. Tense locates time (past/present), whereas aspect expresses the speaker's view of the action (progressive/perfect)."
+  },
+  {
+    "topic": "categories",
+    "statement": "The progressive aspect (be + present participle) can denote a continuous activity, a repeated activity ('The light was flashing'), or a process leading up to an endpoint ('The child is finishing the puzzle').",
+    "answer": true,
+    "explanation": "True. These are the three core semantic uses of the progressive aspect."
   },
   {
     "topic": "categories",
@@ -413,19 +539,19 @@ const TF_DATA = [
     "topic": "categories",
     "statement": "Mood is a grammatical category indicating the speaker's attitude toward fact (indicative) versus non-fact (subjunctive, imperative).",
     "answer": true,
-    "explanation": "True. Indicative = fact; Subjunctive & Imperative = non-fact."
+    "explanation": "True. Indicative = fact (normal S-V agreement); Subjunctive & Imperative = non-fact."
   },
   {
     "topic": "categories",
     "statement": "Remnant forms of the English subjunctive include the lack of -s for 3rd person singular, 'be' for all persons, and 'were' for past tense.",
     "answer": true,
-    "explanation": "True. Examples: 'She insisted that he leave', 'It is vital that she be here', 'If I were rich'."
+    "explanation": "True. Examples: 'It's essential that he go', 'Far be it from me', 'God save the King', 'If I were you'."
   },
   {
     "topic": "categories",
     "statement": "The imperative mood is a subclass of the subjunctive that expresses direct commands using a subjectless sentence and bare verb.",
     "answer": true,
-    "explanation": "True. E.g., 'Close the door!' (no overt subject + bare infinitive)."
+    "explanation": "True. E.g., 'Get out!' (= You get out!) has no overt subject and uses the bare verb."
   },
   {
     "topic": "categories",
@@ -579,6 +705,11 @@ const MATCH_DATA = [
   },
   {
     "topic": "phonetics",
+    "term": "Phone",
+    "def": "A single physically produced speech sound event, transcribed in square brackets [ ]."
+  },
+  {
+    "topic": "phonetics",
     "term": "Allophone",
     "def": "One of the concrete phonetic variants of a phoneme conditioned by its environment ([ ])."
   },
@@ -614,18 +745,33 @@ const MATCH_DATA = [
   },
   {
     "topic": "phonetics",
+    "term": "Syllabic Consonant",
+    "def": "A consonant (/l, n, m, ŋ/) that acts as the entire nucleus of a syllable (e.g., button, apple)."
+  },
+  {
+    "topic": "phonetics",
+    "term": "Consonant Cluster",
+    "def": "A sequence of two, three, or four consonants occurring together within a syllable (e.g., split, text)."
+  },
+  {
+    "topic": "phonetics",
     "term": "Ambisyllabicity",
-    "def": "When a consonant between vowels cannot be cleanly assigned to only one syllable (e.g., carry)."
+    "def": "When a consonant between vowels functions as both coda of syllable 1 and onset of syllable 2."
+  },
+  {
+    "topic": "phonetics",
+    "term": "Tone Group",
+    "def": "The stretch of a sentence (intonation phrase) over which a particular intonation pattern extends."
   },
   {
     "topic": "phonetics",
     "term": "Tonic Syllable",
-    "def": "The standout syllable in a tone group that carries the major pitch change."
+    "def": "The standout syllable in a tone group where the major pitch change starts, carrying new info."
   },
   {
     "topic": "morphology",
     "term": "Morphology",
-    "def": "The study and analysis of the internal structure of words."
+    "def": "The study and analysis of the internal structure of words (morph = form, logy = study of)."
   },
   {
     "topic": "morphology",
@@ -639,23 +785,38 @@ const MATCH_DATA = [
   },
   {
     "topic": "morphology",
+    "term": "Lexical Meaning",
+    "def": "Dictionary/content meaning carried by N, V, Adj, Adv, and derivational affixes."
+  },
+  {
+    "topic": "morphology",
+    "term": "Grammatical Meaning",
+    "def": "Structuring meaning carried by function words and inflectional affixes (-s, -ed, a, the)."
+  },
+  {
+    "topic": "morphology",
     "term": "Free Morph",
     "def": "A morph that can stand by itself as an independent single word (always a root)."
   },
   {
     "topic": "morphology",
     "term": "Bound Root",
-    "def": "A root morpheme that cannot stand alone and must attach to an affix (e.g., -ceive, -vert)."
+    "def": "A root morpheme that cannot stand alone and must attach to an affix (e.g., -ceive, -vert, -mit)."
+  },
+  {
+    "topic": "morphology",
+    "term": "Circumfix",
+    "def": "An affix attached simultaneously to both the beginning and end of a root (e.g., enlighten)."
   },
   {
     "topic": "morphology",
     "term": "Inflectional Suffix",
-    "def": "A bound ending carrying grammatical meaning (tense, plural, comparison) without changing word class."
+    "def": "A bound ending carrying grammatical meaning (new forms of the same word) without changing class."
   },
   {
     "topic": "morphology",
     "term": "Derivational Affix",
-    "def": "A prefix or suffix that creates a new word by changing meaning and/or part of speech."
+    "def": "A prefix or suffix that creates a new word by changing lexical meaning and/or part of speech."
   },
   {
     "topic": "morphology",
@@ -689,8 +850,13 @@ const MATCH_DATA = [
   },
   {
     "topic": "morphology",
+    "term": "Exact Reduplication",
+    "def": "Reduplication repeating the exact syllable or word without sound change (papa, fifty-fifty)."
+  },
+  {
+    "topic": "morphology",
     "term": "Ablaut Reduplication",
-    "def": "Reduplication in which the vowel alternates while the consonants stay identical (flip-flop)."
+    "def": "Reduplication in which the vowel alternates while the consonants stay identical (flip-flop, tick-tock)."
   },
   {
     "topic": "morphology",
@@ -730,17 +896,37 @@ const MATCH_DATA = [
   {
     "topic": "morphology",
     "term": "Acronym",
-    "def": "Initial letters of words in a phrase pronounced together as a single word (e.g., NATO, radar)."
+    "def": "Initial letters of words in a phrase pronounced together as a single word (IELTS, NATO, SIM)."
   },
   {
     "topic": "morphology",
     "term": "Initialism",
-    "def": "Initial letters of words in a phrase pronounced as individual alphabet letters (e.g., a.m., B.C.)."
+    "def": "Initial letters of words in a phrase pronounced as individual alphabet letters (COD, KPI, B.C.)."
   },
   {
     "topic": "morphology",
     "term": "Root Creation",
     "def": "The invention of an entirely new root morpheme (brand names, onomatopoeia, literary coinages)."
+  },
+  {
+    "topic": "categories",
+    "term": "Inflection",
+    "def": "A grammatical means modifying a word's form to express categories (e.g., The Queen's arrival)."
+  },
+  {
+    "topic": "categories",
+    "term": "Periphrasis",
+    "def": "Expressing a grammatical category via a phrase or function word (e.g., The arrival of the Queen)."
+  },
+  {
+    "topic": "categories",
+    "term": "Determiner",
+    "def": "A closed function word class (articles, quantifiers, demonstratives, possessives) specifying a noun."
+  },
+  {
+    "topic": "categories",
+    "term": "Quantifier",
+    "def": "A subtype of determiner indicating quantity, such as some, all, every, both, each."
   },
   {
     "topic": "categories",
@@ -775,7 +961,7 @@ const MATCH_DATA = [
   {
     "topic": "categories",
     "term": "Definiteness",
-    "def": "Category distinguishing a known/identified referent ('the') from a novel/unfamiliar one ('a/an')."
+    "def": "Category distinguishing a referent the hearer can identify ('the') from a novel one ('a/an')."
   },
   {
     "topic": "categories",
@@ -810,7 +996,7 @@ const MATCH_DATA = [
   {
     "topic": "categories",
     "term": "Indicative Mood",
-    "def": "The mood expressing fact, realized by the simple form of the verb."
+    "def": "The mood expressing fact, realized by normal subject-verb agreement."
   },
   {
     "topic": "categories",
@@ -891,5 +1077,528 @@ const MATCH_DATA = [
     "topic": "syntax",
     "term": "Adjectival (Relative) Clause",
     "def": "A dependent clause functioning as a post-modifier of a noun phrase."
+  }
+];
+
+const MCQ_DATA = [
+  {
+    "topic": "phonetics",
+    "category": "Phonetic Description",
+    "question": "Which IPA symbol is described as a 'voiced palato-alveolar affricate'?",
+    "options": [
+      "/tʃ/",
+      "/dʒ/",
+      "/ʒ/",
+      "/ʃ/"
+    ],
+    "answer": 1,
+    "explanation": "/dʒ/ is voiced, palato-alveolar, and an affricate (e.g., 'judge'). /tʃ/ is voiceless; /ʒ/ and /ʃ/ are fricatives."
+  },
+  {
+    "topic": "phonetics",
+    "category": "Phonetic Description",
+    "question": "Which IPA symbol is described as a 'voiceless (inter-)dental fricative'?",
+    "options": [
+      "/ð/",
+      "/θ/",
+      "/s/",
+      "/f/"
+    ],
+    "answer": 1,
+    "explanation": "/θ/ (as in 'thin', 'cloth') is a voiceless dental fricative. /ð/ (as in 'this', 'clothe') is voiced."
+  },
+  {
+    "topic": "phonetics",
+    "category": "Vowel Description",
+    "question": "How is the diphthong /əʊ/ described in terms of tongue glide?",
+    "options": [
+      "Low central to high front diphthong",
+      "Mid central to high back diphthong",
+      "Mid front to mid central diphthong",
+      "Low central to high back diphthong"
+    ],
+    "answer": 1,
+    "explanation": "/əʊ/ starts at mid central /ə/ and glides toward high back /ʊ/ (a closing diphthong)."
+  },
+  {
+    "topic": "phonetics",
+    "category": "Odd One Out",
+    "question": "Find the ODD ONE OUT among these sounds: /p/, /t/, /k/, /m/",
+    "options": [
+      "/p/",
+      "/t/",
+      "/k/",
+      "/m/"
+    ],
+    "answer": 3,
+    "explanation": "/m/ is a voiced nasal, whereas /p, t, k/ are all voiceless oral stops (plosives)."
+  },
+  {
+    "topic": "phonetics",
+    "category": "Odd One Out",
+    "question": "Find the ODD ONE OUT among these vowels: /uː/, /ʊ/, /ɔː/, /iː/",
+    "options": [
+      "/uː/",
+      "/ʊ/",
+      "/ɔː/",
+      "/iː/"
+    ],
+    "answer": 3,
+    "explanation": "/iː/ is a FRONT UNROUNDED vowel, while /uː, ʊ, ɔː/ are all BACK ROUNDED vowels."
+  },
+  {
+    "topic": "phonetics",
+    "category": "Minimal Pairs",
+    "question": "Which of the following pairs is a TRUE minimal pair in RP English?",
+    "options": [
+      "knight – night",
+      "pin – spin",
+      "map – nap",
+      "cat – acts"
+    ],
+    "answer": 2,
+    "explanation": "map (/mæp/) and nap (/næp/) differ by exactly one phoneme (/m/ vs /n/) in the identical initial position."
+  },
+  {
+    "topic": "phonetics",
+    "category": "Allophones",
+    "question": "In the phrase 'get there', the /t/ is pronounced as [t̪]. Which phonetic detail does this diacritic show?",
+    "options": [
+      "Aspiration",
+      "Dentalization",
+      "Nasalization",
+      "Devoicing"
+    ],
+    "answer": 1,
+    "explanation": "Before the dental fricative /ð/, alveolar /t/ assimilates to dental [t̪] (dentalization)."
+  },
+  {
+    "topic": "phonetics",
+    "category": "Syllable Structure",
+    "question": "In the word 'button' (/ˈbʌtn̩/), what special role does /n/ play in the second syllable?",
+    "options": [
+      "Zero onset",
+      "Syllabic consonant (nucleus)",
+      "Ambisyllabic coda",
+      "Consonant cluster"
+    ],
+    "answer": 1,
+    "explanation": "/n/ acts as a syllabic consonant—forming the nucleus of the second syllable without a vowel."
+  },
+  {
+    "topic": "phonetics",
+    "category": "Stress Functions",
+    "question": "The contrast between ˈblackboard (compound) and ˈblack ˈboard (phrase) illustrates which function of stress?",
+    "options": [
+      "Distinguishing parts of speech",
+      "Distinguishing a word from a phrase",
+      "Distinguishing derivationally related words",
+      "Signaling new vs. old information"
+    ],
+    "answer": 1,
+    "explanation": "Compounds carry one primary stress on the leftmost element (ˈblackboard), while phrases carry two primary stresses (ˈblack ˈboard)."
+  },
+  {
+    "topic": "phonetics",
+    "category": "Intonation",
+    "question": "Which intonation pattern is typically used for Yes/No questions, listing items, and signaling continuity?",
+    "options": [
+      "Long falling",
+      "Rising",
+      "Rising-falling",
+      "Short falling"
+    ],
+    "answer": 1,
+    "explanation": "Rising intonation signals questioning, lack of finality, listing, continuity, or encouragement."
+  },
+  {
+    "topic": "phonetics",
+    "category": "Syllabification",
+    "question": "Using the Maximum Onset Principle, how should 'extreme' (/ɪkstriːm/) be divided?",
+    "options": [
+      "ɪ.kstriːm",
+      "ɪk.striːm",
+      "ɪks.triːm",
+      "ɪkst.riːm"
+    ],
+    "answer": 1,
+    "explanation": "ɪk.striːm maximizes the legal 3-consonant onset 'str-' and avoids the illegal 4-consonant onset 'kstr-'."
+  },
+  {
+    "topic": "phonetics",
+    "category": "Speech Organs",
+    "question": "Which articulator is considered the most important speech organ because it has the greatest variety of movement?",
+    "options": [
+      "The lips",
+      "The soft palate",
+      "The tongue",
+      "The larynx"
+    ],
+    "answer": 2,
+    "explanation": "The tongue (tip, blade, front, back, root) has the greatest mobility and shapes almost all consonants and vowels."
+  },
+  {
+    "topic": "morphology",
+    "category": "Word Formation",
+    "question": "Which word formation process produced the word 'brunch' (breakfast + lunch)?",
+    "options": [
+      "Compounding",
+      "Blending",
+      "Clipping",
+      "Back formation"
+    ],
+    "answer": 1,
+    "explanation": "Blending joins the beginning of one word (br-) with the end of another (-unch)."
+  },
+  {
+    "topic": "morphology",
+    "category": "Word Formation",
+    "question": "Which word formation process produced 'emote' (from 'emotion') and 'edit' (from 'editor')?",
+    "options": [
+      "Clipping",
+      "Conversion",
+      "Back formation",
+      "Derivation"
+    ],
+    "answer": 2,
+    "explanation": "Back formation removes a real or supposed affix to create a word of a DIFFERENT word class (N → V)."
+  },
+  {
+    "topic": "morphology",
+    "category": "Word Formation",
+    "question": "Which word formation process produced 'fridge' (from 'refrigerator') and 'flu' (from 'influenza')?",
+    "options": [
+      "Back formation",
+      "Clipping",
+      "Blending",
+      "Initialism"
+    ],
+    "answer": 1,
+    "explanation": "Clipping drops part of a word while keeping the SAME meaning and the SAME word class (noun)."
+  },
+  {
+    "topic": "morphology",
+    "category": "Word Formation",
+    "question": "Which of the following is an INITIALISM (pronounced letter by letter) rather than an acronym?",
+    "options": [
+      "NATO",
+      "IELTS",
+      "radar",
+      "COD"
+    ],
+    "answer": 3,
+    "explanation": "COD (Cash on Delivery) is pronounced /siː əʊ diː/ (letter by letter). NATO, IELTS, and radar are pronounced as words (acronyms)."
+  },
+  {
+    "topic": "morphology",
+    "category": "Word Formation",
+    "question": "Which of the following pairs illustrates RHYME reduplication?",
+    "options": [
+      "flip-flop",
+      "fifty-fifty",
+      "roly-poly",
+      "tick-tock"
+    ],
+    "answer": 2,
+    "explanation": "In 'roly-poly', the initial consonant changes while the vowel stays the same (rhyme reduplication). 'flip-flop' & 'tick-tock' are ablaut; 'fifty-fifty' is exact."
+  },
+  {
+    "topic": "morphology",
+    "category": "Word Formation",
+    "question": "The word 'cashmere' (from the region Kashmir) is an example of:",
+    "options": [
+      "Commonization",
+      "Back formation",
+      "Blending",
+      "Root creation"
+    ],
+    "answer": 0,
+    "explanation": "Commonization is a special type of function shift converting a proper noun into a common word."
+  },
+  {
+    "topic": "morphology",
+    "category": "Derivation",
+    "question": "Which prefix below is one of the ONLY THREE English prefixes that can change a root's part of speech?",
+    "options": [
+      "un-",
+      "dis-",
+      "re-",
+      "be-"
+    ],
+    "answer": 3,
+    "explanation": "Only a- (asleep), be- (befriend), and en- (enlarge) change part of speech; un-, dis-, and re- only change meaning."
+  },
+  {
+    "topic": "morphology",
+    "category": "Root / Base / Stem",
+    "question": "In the word 'engagements' (en-gage-ment-s), what is the STEM to which the inflectional suffix '-s' attaches?",
+    "options": [
+      "gage",
+      "engage",
+      "engagement",
+      "en-"
+    ],
+    "answer": 2,
+    "explanation": "'gage' = Root; 'engage' = Base (for derivational -ment); 'engagement' = Stem (for inflectional -s)."
+  },
+  {
+    "topic": "morphology",
+    "category": "Morphs & Morphemes",
+    "question": "Which analysis is correct for the irregular plural noun 'mice'?",
+    "options": [
+      "2 morphs, 2 morphemes",
+      "1 morph, 2 morphemes: {MOUSE} + {pl}",
+      "1 morph, 1 morpheme: {MICE}",
+      "2 morphs, 1 morpheme"
+    ],
+    "answer": 1,
+    "explanation": "'mice' cannot be physically sliced into separate morphs (1 morph), but it expresses two abstract units of meaning: {MOUSE} + {pl}."
+  },
+  {
+    "topic": "morphology",
+    "category": "Morphs & Morphemes",
+    "question": "Which of the following contains a BOUND ROOT?",
+    "options": [
+      "unhappy",
+      "teachers",
+      "permit",
+      "blackboard"
+    ],
+    "answer": 2,
+    "explanation": "In 'permit', '-mit' (as in submit, transmit) is a bound root that cannot stand alone as an English word."
+  },
+  {
+    "topic": "morphology",
+    "category": "Word Structure",
+    "question": "Which word matches the structure: 'Bound prefix + Free root + Bound derivational suffix'?",
+    "options": [
+      "rewrite",
+      "teachers",
+      "misalignment",
+      "workers"
+    ],
+    "answer": 2,
+    "explanation": "mis- (bound prefix) + align (free root) + -ment (bound derivational suffix). 'rewrite' has no suffix; 'teachers' and 'workers' have no prefix and end in an inflectional suffix."
+  },
+  {
+    "topic": "morphology",
+    "category": "Compounds vs. Phrases",
+    "question": "Why is 'manholes' (not *menhole) proof that 'manhole' is a compound rather than a phrase?",
+    "options": [
+      "Compounds are modified externally at the end of the whole unit",
+      "Compounds carry two primary stresses",
+      "Compounds have no head",
+      "Compounds are modified internally"
+    ],
+    "answer": 0,
+    "explanation": "Compounds act as a single syntactic unit and take external inflection (manholes), unlike phrases such as 'men-of-war' (internal modification)."
+  },
+  {
+    "topic": "categories",
+    "category": "Means of Expression",
+    "question": "Compare 'The Queen's arrival' vs. 'The arrival of the Queen'. What grammatical means is used in 'The arrival of the Queen'?",
+    "options": [
+      "Inflection",
+      "Periphrasis",
+      "Conversion",
+      "Compounding"
+    ],
+    "answer": 1,
+    "explanation": "Periphrasis expresses a grammatical category (genitive case) using a phrase/function word ('of') instead of an inflectional ending ('s)."
+  },
+  {
+    "topic": "categories",
+    "category": "Word Classes",
+    "question": "Which of the following words belongs to the QUANTIFIER subtype of Determiners?",
+    "options": [
+      "those",
+      "every",
+      "their",
+      "the"
+    ],
+    "answer": 1,
+    "explanation": "'every' (like some, all, both, each) is a quantifier. 'those' = demonstrative, 'their' = possessive, 'the' = article."
+  },
+  {
+    "topic": "categories",
+    "category": "Case (Double Genitive)",
+    "question": "Which phrase violates the rules of the English Double Genitive?",
+    "options": [
+      "a friend of Rosa's",
+      "a book of John's",
+      "a leg of the table's",
+      "some relatives of my mother's"
+    ],
+    "answer": 2,
+    "explanation": "In a double genitive, the noun with 's must be HUMAN. 'the table' is inanimate, so '*a leg of the table's' is ungrammatical."
+  },
+  {
+    "topic": "categories",
+    "category": "Tense Uses",
+    "question": "In 'Hamlet dies at the end of the play', what use of the simple present tense is illustrated?",
+    "options": [
+      "Habitual",
+      "Plot summary",
+      "Instantaneous commentary",
+      "Information present"
+    ],
+    "answer": 1,
+    "explanation": "Retelling the events of a book, film, or play in the simple present is called the 'plot summary' use."
+  },
+  {
+    "topic": "categories",
+    "category": "Tense Uses",
+    "question": "In 'I was wondering if you could help me', why is the past tense used?",
+    "options": [
+      "To denote a past habit",
+      "To express non-temporal politeness",
+      "To express timeless truth",
+      "To denote a completed past event"
+    ],
+    "answer": 1,
+    "explanation": "English uses past tense forms (was wondering, wanted, could) non-temporally to soften requests and sound more polite."
+  },
+  {
+    "topic": "categories",
+    "category": "Aspect",
+    "question": "Which sentence illustrates the RESULTATIVE perfect aspect?",
+    "options": [
+      "I have lived here since childhood.",
+      "She has sung in the choir for 10 years.",
+      "She has recovered from the flu.",
+      "The child is finishing the puzzle."
+    ],
+    "answer": 2,
+    "explanation": "'She has recovered from the flu' highlights the present RESULT of a completed past event (she is healthy now). The first two are continuative."
+  },
+  {
+    "topic": "categories",
+    "category": "Aspect",
+    "question": "In 'The light was flashing', what specific meaning of the progressive aspect is expressed?",
+    "options": [
+      "A continuous single state",
+      "A repeated activity",
+      "A process leading to an endpoint",
+      "A timeless generic fact"
+    ],
+    "answer": 1,
+    "explanation": "With punctual verbs like 'flash', the progressive denotes a repeated activity occurring at that moment."
+  },
+  {
+    "topic": "categories",
+    "category": "Mood",
+    "question": "Identify the mood of the verb 'go' in: 'It is essential that he go immediately.'",
+    "options": [
+      "Indicative",
+      "Imperative",
+      "Subjunctive",
+      "Passive"
+    ],
+    "answer": 2,
+    "explanation": "The bare verb (lack of 3rd-person -s) in a 'that'-clause after 'essential' is a classic remnant of the Subjunctive mood."
+  },
+  {
+    "topic": "categories",
+    "category": "Definiteness",
+    "question": "In 'He is an Einstein', what function does the indefinite article 'an' perform?",
+    "options": [
+      "Anaphoric reference",
+      "Converting a proper noun into a common noun",
+      "Immediate socio-physical context",
+      "Unique referent"
+    ],
+    "answer": 1,
+    "explanation": "Using 'a/an' before a proper name ('an Einstein', 'a Picasso') converts it into a common noun meaning 'someone like Einstein'."
+  },
+  {
+    "topic": "categories",
+    "category": "Grammatical Categories",
+    "question": "Which group of grammatical categories belongs specifically to VERBS in English?",
+    "options": [
+      "Number, Gender, Case, Definiteness",
+      "Tense, Aspect, Mood, Voice",
+      "Degree, Case, Person, Definiteness",
+      "Gender, Degree, Voice, Number"
+    ],
+    "answer": 1,
+    "explanation": "Verbs carry Tense, Aspect, Mood, and Voice (plus limited Number/Person agreement). Degree is for Adj/Adv; Gender/Case/Definiteness are for Nouns/Pronouns."
+  },
+  {
+    "topic": "syntax",
+    "category": "Clause Patterns",
+    "question": "Identify the clause pattern of: 'He is out of the office.'",
+    "options": [
+      "SVCs",
+      "SVA (obligatory)",
+      "SVO",
+      "SVOA"
+    ],
+    "answer": 1,
+    "explanation": "'is' is an intensive verb followed by an obligatory place adverbial ('out of the office') → SVA."
+  },
+  {
+    "topic": "syntax",
+    "category": "Clause Patterns",
+    "question": "Identify the clause pattern of: 'The jury declared the defendant guilty.'",
+    "options": [
+      "SVO",
+      "SVOO",
+      "SVOCo",
+      "SVOA"
+    ],
+    "answer": 2,
+    "explanation": "'the defendant' = Direct Object (Od) and 'guilty' = Object Complement (Co) describing the defendant → SVOCo."
+  },
+  {
+    "topic": "syntax",
+    "category": "Dependent Clause Function",
+    "question": "What is the function of the clause in brackets: 'The rumor [that he resigned] spread fast'?",
+    "options": [
+      "Post-modifier of NP (Relative)",
+      "Complement of NP (Appositive)",
+      "Subject Complement (Cs)",
+      "Direct Object (Od)"
+    ],
+    "answer": 1,
+    "explanation": "'he resigned' is structurally complete and 'that' cannot be replaced by 'which' → Complement of NP (Appositive)."
+  },
+  {
+    "topic": "syntax",
+    "category": "Dependent Clause Function",
+    "question": "What is the function of the clause in brackets: 'The rumor [that he spread yesterday] was false'?",
+    "options": [
+      "Complement of NP (Appositive)",
+      "Post-modifier of NP (Adjectival)",
+      "Direct Object (Od)",
+      "Adverbial (A)"
+    ],
+    "answer": 1,
+    "explanation": "'that' acts as the object of 'spread' and can be replaced by 'which' ('The rumor which he spread') → Post-modifier of NP (Adjectival)."
+  },
+  {
+    "topic": "syntax",
+    "category": "Clause Types (Verb Phrase)",
+    "question": "Classify the bolded clause in: 'Whether right or wrong, he always dominates the argument.'",
+    "options": [
+      "Finite clause",
+      "Non-finite -ing clause",
+      "Verbless clause (ellipsis of 'be')",
+      "Independent clause"
+    ],
+    "answer": 2,
+    "explanation": "It omits 'he is' (ellipsis of 'be'), making it a Verbless clause."
+  },
+  {
+    "topic": "syntax",
+    "category": "Sentence Types",
+    "question": "Classify this sentence: 'Although she was exhausted, she finished the race, and she won gold.'",
+    "options": [
+      "Simple",
+      "Compound",
+      "Complex",
+      "Compound-Complex"
+    ],
+    "answer": 3,
+    "explanation": "It contains 2 independent clauses ('she finished...', 'she won...') + 1 dependent clause ('Although she was exhausted') → Compound-Complex."
   }
 ];
