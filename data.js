@@ -6,6 +6,976 @@ const TOPIC_LABELS = {
   syntax: 'Syntax (Phrases & Clauses)'
 };
 
+const THEORY_DATA = [
+  {
+    "id": "p1",
+    "topic": "phonetics",
+    "title": "Week 1: Articulators, Airflow & Basic Sound Distinctions",
+    "html": "\n        <h4>1. Speech Organs (Articulators)</h4>\n        <ul>\n          <li><span class=\"kw\">Larynx</span> (voice box / Adam's apple): tube-shaped organ between the <span class=\"kw\">pharynx</span> and <span class=\"kw\">trachea</span> containing the <span class=\"kw\">vocal cords</span>.</li>\n          <li><span class=\"kw\">Pharynx</span>: space behind the tongue, immediately above the larynx, reaching toward the nasal cavity.</li>\n          <li><strong>Palate</strong> (roof of the mouth): separates oral &amp; nasal cavities → <span class=\"kw\">alveolar ridge</span>, <span class=\"kw\">hard palate</span>, <span class=\"kw\">soft palate (velum)</span>, and <span class=\"kw\">uvula</span>.</li>\n          <li><strong>Teeth:</strong> <span class=\"kw\">upper front teeth</span> are frequently used in English; lower front teeth are not very important.</li>\n          <li><span class=\"kw\">Tongue</span>: most important speech organ (greatest variety of movement); 5 parts: <span class=\"kw\">tip, blade, front, back, root</span>.</li>\n          <li><strong>Lips:</strong> closed completely (/p, b, m/), lower lip to upper teeth (/f, v/), spread/rounded, or protruded.</li>\n        </ul>\n        <h4>2. The Three Binary Distinctions</h4>\n        <table class=\"theory-table\">\n          <thead><tr><th>Distinction</th><th>Production Mechanism</th><th>Examples</th></tr></thead>\n          <tbody>\n            <tr><td><strong>Oral vs. Nasal</strong></td><td>Oral: soft palate <span class=\"kw\">raised</span> (air out mouth). Nasal: soft palate <span class=\"kw\">lowered</span> (air out nose).</td><td>Only <strong>3 nasals</strong> in English: <span class=\"kw\">/m, n, ŋ/</span></td></tr>\n            <tr><td><strong>Consonant vs. Vowel</strong></td><td>Consonant: <span class=\"kw\">stricture / closure</span> of airstream. Vowel: <span class=\"kw\">open articulation</span> (no obstruction).</td><td>Problem: <em>hay</em> (/h/) &amp; <em>way</em> (/w/) → also classify by <span class=\"kw\">syllable distribution</span>.</td></tr>\n            <tr><td><strong>Voiced vs. Voiceless</strong></td><td>Voiced: vocal cords <span class=\"kw\">together &amp; vibrate</span>. Voiceless: vocal cords <span class=\"kw\">apart / open</span> (no vibration).</td><td>Voiced: /d, v, m/ + all vowels. Voiceless: /s, t, f/.</td></tr>\n          </tbody>\n        </table>\n        "
+  },
+  {
+    "id": "p2",
+    "topic": "phonetics",
+    "title": "Week 2: Classification of Consonants (24) & Vowels (20)",
+    "html": "\n        <h4>1. Consonants (24 in RP) — Formula: <span class=\"kw\">Voicing + Place + Manner</span></h4>\n        <ul>\n          <li><strong>8 Places (ULIS slides):</strong> <span class=\"kw\">Bilabial</span> (/p, b, m, w/), <span class=\"kw\">Labio-dental</span> (/f, v/), <span class=\"kw\">Dental</span> (/θ, ð/), <span class=\"kw\">Alveolar</span> (/t, d, s, z, l, n/), <span class=\"kw\">Palato-alveolar</span> (/ʃ, ʒ, tʃ, dʒ, r/), <span class=\"kw\">Palatal</span> (/j/), <span class=\"kw\">Velar</span> (/k, g, ŋ/), <span class=\"kw\">Glottal</span> (/h/).</li>\n          <li><strong>5 Manners:</strong>\n            <span class=\"kw\">Stop / Plosive</span> (/p, t, k, b, d, g/),\n            <span class=\"kw\">Nasal</span> (/m, n, ŋ/ — matches every stop place!),\n            <span class=\"kw\">Fricative / Spirant</span> (/f, v, θ, ð, s, z, ʃ, ʒ, h/ — continuants),\n            <span class=\"kw\">Affricate</span> (stop + <span class=\"kw\">homorganic</span> fricative: /tʃ, dʒ/),\n            <span class=\"kw\">Approximant</span> (lateral /l/, retroflex /r/, glides /w, j/).\n          </li>\n        </ul>\n        <h4>2. Vowels (12 Monophthongs + 8 Diphthongs) — Formula: <span class=\"kw\">Length + Height + Backness + Lip Rounding</span></h4>\n        <ul>\n          <li><strong>Length:</strong> 5 Long (/iː, uː, ɜː, ɔː, ɑː/) vs. 7 Short (/ɪ, e, æ, ʌ, ɒ, ʊ, ə/). Differ in both <span class=\"kw\">length</span> and <span class=\"kw\">quality</span>.</li>\n          <li><strong>Height:</strong> High (/iː, ɪ, uː, ʊ/), Mid (/e, ə, ɜː, ɔː/), Low (/æ, ʌ, ɑː, ɒ/).</li>\n          <li><strong>Backness:</strong> Front (/iː, ɪ, e, æ/), Central (/ə, ɜː, ʌ/), Back (/uː, ʊ, ɔː, ɒ, ɑː/).</li>\n          <li><strong>Lip Rounding:</strong> Rounded (/ʊ, ɒ, uː, ɔː/), Unrounded (/iː, ɪ, e/), Neutral (/ɜː, ə, ɑː, ʌ, æ/).</li>\n          <li><strong>8 Diphthongs:</strong> <span class=\"kw\">Centring</span> (ending in /ə/: /ɪə, eə, ʊə/) and <span class=\"kw\">Closing</span> (ending in /ɪ/: /eɪ, aɪ, ɔɪ/; ending in /ʊ/: /əʊ, aʊ/).</li>\n        </ul>\n        "
+  },
+  {
+    "id": "p3",
+    "topic": "phonetics",
+    "title": "Week 3: Phonemes, Allophones, Minimal Pairs & Transcription",
+    "html": "\n        <h4>1. Phonemes vs. Allophones</h4>\n        <ul>\n          <li><span class=\"kw\">Phoneme</span> (/ /): smallest abstract, <span class=\"kw\">meaning-distinguishing</span> sound unit (44 in RP: 24C + 20V). Meaningless in isolation.</li>\n          <li><span class=\"kw\">Minimal Pair</span>: two words with different meanings differing by <span class=\"kw\">only one phoneme</span> in the <span class=\"kw\">identical environment</span> (e.g., <em>pit/bit</em>, <em>sight/tight</em>; NOT <em>knight/night</em>).</li>\n          <li><span class=\"kw\">Allophone</span> ([ ]): concrete <span class=\"kw\">variants</span> of a phoneme conditioned by surrounding sounds or word position (countless in speech). E.g., /t/ → [tʰ] <em>tea</em> (aspirated), [t°] <em>stay</em> (unaspirated), [t̪] <em>get there</em> (dentalized).</li>\n          <li><strong>Substitution Test:</strong> swapping a phoneme changes <span class=\"kw\">both meaning and pronunciation</span>; swapping an allophone changes <span class=\"kw\">pronunciation only</span>.</li>\n        </ul>\n        <h4>2. Broad vs. Narrow Transcription</h4>\n        <ul>\n          <li><span class=\"kw\">Broad (Phonemic) Transcription</span> (/ /): uses exactly 44 phonemic symbols; omits predictable phonetic detail.</li>\n          <li><span class=\"kw\">Narrow (Phonetic) Transcription</span> ([ ]): uses <span class=\"kw\">diacritics</span> (ʰ aspiration, ˜ nasalization, ̪ dentalization, ɫ dark L, ʔ glottal stop) to record precise phonetic values.</li>\n        </ul>\n        "
+  },
+  {
+    "id": "p4",
+    "topic": "phonetics",
+    "title": "Week 4: Syllable Structure, Stress & Intonation",
+    "html": "\n        <h4>1. Syllable Structure &amp; Maximum Onset Principle (MOP)</h4>\n        <ul>\n          <li>Structure: <span class=\"kw\">Onset</span> (optional, max 3 C) + <span class=\"kw\">Rhyme</span> [<span class=\"kw\">Nucleus</span> (obligatory vowel or <span class=\"kw\">syllabic consonant</span> /l, n, m, ŋ/) + <span class=\"kw\">Coda</span> (optional, max 4 C)].</li>\n          <li><span class=\"kw\">Maximum Onset Principle</span>: assign intervocalic consonants to the <span class=\"kw\">right-hand syllable</span> as far as legal (no >3 onset C, no >4 coda C, no one-syllable word ending in a short vowel) → <em>extra</em> = <span class=\"kw\">ek.strə</span>.</li>\n          <li><span class=\"kw\">Ambisyllabicity</span>: intervocalic consonant belonging to both syllables (e.g., /r/ in <em>carry, berry</em>).</li>\n        </ul>\n        <h4>2. Stress &amp; Intonation</h4>\n        <ul>\n          <li><strong>Nature of Stress:</strong> Production = greater <span class=\"kw\">muscular energy</span>. Perception = <span class=\"kw\">prominence</span> via 4 factors: <span class=\"kw\">loudness, length, pitch, vowel quality</span>.</li>\n          <li><strong>3 Levels:</strong> Primary (/ˈ/), Secondary (/ˌ/), Unstressed. <strong>Types:</strong> Word stress (usually fixed) vs. Sentence stress (flexible).</li>\n          <li><strong>6 Functions of Stress:</strong> (1) Distinguish POS (<em>ˈrecord</em> N / <em>reˈcord</em> V), (2) Word vs. phrase (<em>ˈblackboard</em> / <em>ˈblack ˈboard</em>), (3) Derivationally related words (<em>ˈphotograph → phoˈtography → ˌphotoˈgraphic</em>), (4) Function (weak) vs. content words, (5) Contrastive emphasis, (6) New vs. given information.</li>\n          <li><strong>Intonation:</strong> English is an <span class=\"kw\">intonation language</span> (not a tone language like Vietnamese). Patterns: <span class=\"kw\">Long falling</span> (finality), <span class=\"kw\">Long rising</span> (question/lack of finality), <span class=\"kw\">Short rising</span> (continuation/listing), <span class=\"kw\">Rising-falling</span> (finality + emotion), <span class=\"kw\">Falling-rising</span> (skepticism/reservation).</li>\n          <li><span class=\"kw\">Tone Group</span>: stretch over which one pitch pattern extends; <span class=\"kw\">Tonic Syllable</span>: carries the major pitch change (typically new/focused info).</li>\n        </ul>\n        "
+  },
+  {
+    "id": "m1",
+    "topic": "morphology",
+    "title": "Week 5: Morphemes, Morphs, Root / Base / Stem & Analysis",
+    "html": "\n        <h4>1. Morphemes (Classified by <span class=\"kw\">MEANING</span>) vs. Morphs (Classified by <span class=\"kw\">FORM</span>)</h4>\n        <ul>\n          <li><span class=\"kw\">Morpheme</span>: smallest <span class=\"kw\">meaningful</span> unit (abstract). 3 traits: internally indivisible, internally stable, externally transportable.\n            <ul>\n              <li><strong>Grammatical</strong> (<span class=\"kw\">closed</span> class, predictable by grammar): Function words + Inflectional affixes.</li>\n              <li><strong>Lexical</strong> (<span class=\"kw\">open</span> class, dictionary meaning): Content words (N, V, Adj, Adv) + Derivational affixes + Bound roots.</li>\n            </ul>\n          </li>\n          <li><span class=\"kw\">Morph</span>: <span class=\"kw\">concrete</span> realization of a morpheme.\n            <ul>\n              <li><strong>Free morphs:</strong> stand alone as single words (always a root).</li>\n              <li><strong>Bound morphs:</strong> must attach to another morph → Affixes (prefix, suffix, <span class=\"kw\">circumfix</span> e.g. <em>enlighten</em>), <span class=\"kw\">Bound roots</span> (<em>-vert, -mit, -ceive</em>), and <span class=\"kw\">Enclitics</span> (auxiliary <em>'ll, 've</em> &amp; negative <em>-n't</em>).</li>\n            </ul>\n          </li>\n        </ul>\n        <h4>2. Derivational vs. Inflectional &amp; Root / Base / Stem</h4>\n        <ul>\n          <li><strong>Derivational:</strong> prefix or suffix, >1 per word, creates <span class=\"kw\">new words</span> (changes meaning and/or POS), always <span class=\"kw\">precedes</span> inflectional affixes.</li>\n          <li><strong>Inflectional:</strong> always a <span class=\"kw\">suffix</span>, usually only 1 per word, creates <span class=\"kw\">new grammatical forms</span> of the same word (never changes POS), always occurs <span class=\"kw\">last</span>.</li>\n          <li>In <em>en-gage-ment-s</em>: <span class=\"kw\">Root</span> = <em>gage</em> | <span class=\"kw\">Base</span> (for derivational affixes) = <em>engage</em> | <span class=\"kw\">Stem</span> (for inflectional affixes) = <em>engagement</em>.</li>\n          <li><strong>Morphological vs. Morphemic Analysis:</strong> Not always 1-to-1! E.g., <em>mice</em> = 1 morph, 2 morphemes <code>{MOUSE}+{pl}</code>; <em>men's</em> = 2 morphs, 3 morphemes <code>{MAN}+{pl}+{poss}</code>; <em>him</em> = 1 morph, 4 morphemes <code>{3rd p}+{sg}+{m}+{obj}</code>.</li>\n        </ul>\n        "
+  },
+  {
+    "id": "m2",
+    "topic": "morphology",
+    "title": "Weeks 6 & 7: The 8 Word Formation Processes",
+    "html": "\n        <table class=\"theory-table\">\n          <thead><tr><th>Process</th><th>Key Rules &amp; Subtypes</th><th>Examples</th></tr></thead>\n          <tbody>\n            <tr><td><strong>1. Derivation</strong></td><td>Adds derivational prefix/suffix (causes phonological, orthographic, semantic, or POS change). Only <strong>3 class-changing prefixes</strong>: <span class=\"kw\">a-, be-, en-</span>.</td><td><em>asleep, befriend, enlarge, misalignment</em></td></tr>\n            <tr><td><strong>2. Reduplication</strong></td><td><span class=\"kw\">Exact</span> (no change), <span class=\"kw\">Ablaut</span> (vowel alternates), <span class=\"kw\">Rhyme</span> (consonant changes).</td><td><em>so-so / flip-flop / roly-poly</em></td></tr>\n            <tr><td><strong>3. Conversion</strong></td><td>Function shift via <span class=\"kw\">zero</span> derivational suffix (stress may shift). Special type: <span class=\"kw\">Commonization</span> (proper N → common word).</td><td><em>to bottle, to down, cashmere, pasteurize</em></td></tr>\n            <tr><td><strong>4. Compounding</strong></td><td>2+ free roots joined as <strong>one unit</strong>. <span class=\"kw\">Rightmost</span> head = POS; <span class=\"kw\">leftmost</span> = primary stress. Modified <span class=\"kw\">externally</span> (<em>manholes</em>), unlike phrases (<em>men-of-war</em>).</td><td><em>bookcase, sunburn, manhole</em></td></tr>\n            <tr><td><strong>5. Blending</strong></td><td><span class=\"kw\">Beginning</span> of word 1 + <span class=\"kw\">end</span> of word 2 (sometimes 1 morpheme stays intact).</td><td><em>smog, motel, brunch, docudrama</em></td></tr>\n            <tr><td><strong>6. Back Formation</strong></td><td>Opposite of <span class=\"kw\">derivation</span>: removes a real/supposed affix and <span class=\"kw\">changes word class</span>.</td><td><em>emotion → emote, editor → edit</em></td></tr>\n            <tr><td><strong>7. Shortening</strong></td><td><span class=\"kw\">Clipping</span> (drops part, <strong>same</strong> meaning &amp; POS), <span class=\"kw\">Acronym</span> (pronounced as a word), <span class=\"kw\">Initialism</span> (pronounced letter by letter).</td><td><em>fridge / NATO, IELTS / COD, B.C.</em></td></tr>\n            <tr><td><strong>8. Root Creation</strong></td><td>Invention of an <span class=\"kw\">entirely new</span> root: brand names, <span class=\"kw\">onomatopoeia</span>, literary coinages.</td><td><em>Kodak, meow, hobbit</em></td></tr>\n          </tbody>\n        </table>\n        "
+  },
+  {
+    "id": "c1",
+    "topic": "categories",
+    "title": "Week 10 (Part A): Word Classes & Nominal / Adjectival Categories (1–6)",
+    "html": "\n        <h4>Core Principles &amp; Word Classes</h4>\n        <ul>\n          <li><strong>No 1-to-1 link</strong> between linguistic world (tense, grammatical gender) and real world (physical time, biological sex).</li>\n          <li><strong>3 Grammatical Means:</strong> <span class=\"kw\">Inflection</span> (<em>The Queen's arrival</em>), <span class=\"kw\">Periphrasis</span> (<em>The arrival of the Queen</em>), and <span class=\"kw\">Word Order</span> (<em>The dog bit Bao</em> vs. <em>Bao bit the dog</em>).</li>\n          <li><strong>8 Word Classes:</strong> 4 Content (N, V, Adj, Adv) + 4 Function (Pronoun, Preposition, Conjunction, <span class=\"kw\">Determiner</span> — subtypes: articles, <span class=\"kw\">quantifiers</span>, demonstratives, possessives).</li>\n        </ul>\n        <h4>Categories 1–6</h4>\n        <ul>\n          <li><strong>1. Number:</strong> Singular, Plural, and <span class=\"kw\">Generic number</span> (incorporates both sg &amp; pl).</li>\n          <li><strong>2. Gender:</strong> English uses <span class=\"kw\">natural gender</span>; inflected only in <span class=\"kw\">3rd-person</span> personal pronouns; mostly <span class=\"kw\">covert</span> in nouns.</li>\n          <li><strong>3. Person:</strong> 1st (speaker), 2nd (addressee), 3rd (spoken about).</li>\n          <li><strong>4. Case:</strong> <span class=\"kw\">Nominative</span> (I, who), <span class=\"kw\">Genitive</span> (my/mine, 's, of NP — not always interchangeable), <span class=\"kw\">Objective</span> (me, whom).\n            <br/><strong>Double Genitive</strong> (<em>a friend of Rosa's</em>): (1) noun with <em>of</em> must be <span class=\"kw\">indefinite</span>; (2) noun with <em>'s</em> must be <span class=\"kw\">human</span>.</li>\n          <li><strong>5. Definiteness:</strong> Definite (<em>the</em> = hearer can identify) vs. Indefinite (<em>a/an</em> = novel/unfamiliar). Both can express <span class=\"kw\">generic</span> reference or convert a <span class=\"kw\">proper noun to a common noun</span>.</li>\n          <li><strong>6. Degree:</strong> Positive (root), Comparative (-er/more, 1 of 2), Superlative (-est/most, 1 of 3+). Non-gradable adjectives cannot inflect for <span class=\"kw\">semantic</span> reasons.</li>\n        </ul>\n        "
+  },
+  {
+    "id": "c2",
+    "topic": "categories",
+    "title": "Week 10 (Part B): Verbal Grammatical Categories (7–10)",
+    "html": "\n        <ul>\n          <li><strong>7. Tense:</strong> Only <span class=\"kw\">Present vs. Past</span> are inflectional; <span class=\"kw\">Future</span> is expressed <span class=\"kw\">periphrastically</span>.\n            <ul>\n              <li><em>Present (10 uses):</em> habits, states, generic, timeless, proverbial, future statements (<em>We leave tomorrow</em>), instantaneous commentary, plot summary, narration in present, information present.</li>\n              <li><em>Past (4 uses):</em> past event/state, past habit, non-temporal <span class=\"kw\">politeness</span> (<em>I wanted to ask...</em>), <span class=\"kw\">hypothetical/unreal</span> (<em>If I knew...</em>).</li>\n            </ul>\n          </li>\n          <li><strong>8. Aspect:</strong>\n            <ul>\n              <li><span class=\"kw\">Progressive</span> (<code>be + V-ing</code>): ongoing/incomplete — continuous activity, repeated activity (<em>was flashing</em>), or process leading to an endpoint.</li>\n              <li><span class=\"kw\">Perfect</span> (<code>have + past participle</code>): presents <span class=\"kw\">current relevance</span> of a past event → <span class=\"kw\">Continuative</span> (<em>have lived here since childhood</em>) vs. <span class=\"kw\">Resultative</span> (<em>has recovered from the flu</em>).</li>\n            </ul>\n          </li>\n          <li><strong>9. Mood:</strong> Speaker's attitude toward fact (<span class=\"kw\">Indicative</span>) vs. non-fact (<span class=\"kw\">Subjunctive</span> &amp; <span class=\"kw\">Imperative</span>).\n            <ul>\n              <li><em>Subjunctive remnant forms:</em> lack of <code>-s</code> in 3rd sg, bare <code>be</code> for all persons, <code>were</code> for past tense.</li>\n              <li><em>Imperative:</em> subclass of subjunctive; direct commands in subjectless sentences with a bare verb.</li>\n            </ul>\n          </li>\n          <li><strong>10. Voice:</strong> <span class=\"kw\">Active</span> (subject performs action) vs. <span class=\"kw\">Passive</span> (<code>be</code> or <span class=\"kw\">get</span> + past participle; subject is affected).</li>\n        </ul>\n        "
+  },
+  {
+    "id": "s1",
+    "topic": "syntax",
+    "title": "Week 11: Phrasal Structure (5 Types) & Verb Complementation (7 Patterns)",
+    "html": "\n        <h4>1. Five Phrase Types</h4>\n        <ul>\n          <li><strong>NP:</strong> Head = Noun/Pronoun (only <span class=\"kw\">obligatory</span> element); functions as S, O, C, or A.</li>\n          <li><strong>VP:</strong> Head = Main verb (alone or + auxiliaries: <em>will have been being called</em>).</li>\n          <li><strong>AdjP:</strong> <code>Adj</code>, <code>Deg Adj</code>, <code>Adv Adj</code>, <code>Adj PrepP</code> (<em>tired of him</em>).</li>\n          <li><strong>AdvP:</strong> <code>Adv</code>, <code>Deg Adv</code> (<em>very quickly</em>).</li>\n          <li><strong>PrepP:</strong> Prep + NP / wh-clause / V-ing clause; can stack up to <span class=\"kw\">3 prepositions</span> (<em>out from under the table</em>).</li>\n        </ul>\n        <h4>2. Seven Basic Clause Patterns (Verb Complementation)</h4>\n        <table class=\"theory-table\">\n          <thead><tr><th>Verb Type</th><th>Pattern</th><th>Example</th></tr></thead>\n          <tbody>\n            <tr><td><strong>Intensive</strong></td><td><span class=\"kw\">SVCs</span> / <span class=\"kw\">SVA</span> (oblig.)</td><td><em>He is lovely.</em> / <em>He is out of the office.</em></td></tr>\n            <tr><td><strong>Extensive: Intransitive</strong></td><td><span class=\"kw\">SV</span></td><td><em>He is crying.</em></td></tr>\n            <tr><td><strong>Extensive: Mono-transitive</strong></td><td><span class=\"kw\">SVO</span></td><td><em>He broke the vase.</em></td></tr>\n            <tr><td><strong>Extensive: Di-transitive</strong></td><td><span class=\"kw\">SVOO</span></td><td><em>He sent me an e-mail.</em> (me ≠ e-mail)</td></tr>\n            <tr><td><strong>Extensive: Complex-transitive</strong></td><td><span class=\"kw\">SVOCo</span> / <span class=\"kw\">SVOA</span> (oblig.)</td><td><em>He found the play boring.</em> / <em>He put the vase on the table.</em></td></tr>\n          </tbody>\n        </table>\n        "
+  },
+  {
+    "id": "s2",
+    "topic": "syntax",
+    "title": "Week 12: Types of Clauses & Sentence Structure",
+    "html": "\n        <h4>1. Four Classifications of Clauses</h4>\n        <ul>\n          <li><strong>By Clause Pattern:</strong> SV, SVC, SVA, SVO, SVOO, SVOC, SVOA.</li>\n          <li><strong>By Verb Phrase:</strong>\n            <ul>\n              <li><span class=\"kw\">Finite</span>: VP shows tense, person &amp; number concord, and mood.</li>\n              <li><span class=\"kw\">Non-finite</span> (4 subtypes): <code>to-infinitive</code>, <code>bare infinitive</code>, <code>-ing participle</code>, <code>-ed participle</code>.</li>\n              <li><span class=\"kw\">Verbless</span> (2 origins): <span class=\"kw\">ellipsis of 'be'</span> (<em>Whether right or wrong...</em>) or <span class=\"kw\">reduction of non-finite clauses</span> (<em>Too nervous to reply...</em>).</li>\n            </ul>\n          </li>\n          <li><strong>By Connection:</strong> Independent vs. Dependent (Subordinate — functions as S, Od, Cs, Co, A, Complement of NP, Complement of Adj, or Post-modifier of NP).</li>\n          <li><strong>By Function:</strong> <span class=\"kw\">Nominal</span>, <span class=\"kw\">Adverbial</span>, <span class=\"kw\">Adjectival (Relative)</span>.</li>\n        </ul>\n        <div class=\"theory-note\">\n          <strong>Key Exam Trap — Complement of NP vs. Adjectival Clause:</strong> If <code>that</code> CANNOT be replaced by <code>which</code> and the inner clause is complete (<em>The fact that he lied</em>) → <strong>Complement of NP</strong>. If <code>that</code> CAN be replaced by <code>which</code> (<em>The rumor that/which he spread</em>) → <strong>Post-modifier of NP (Adjectival)</strong>.\n        </div>\n        "
+  }
+];
+
+const FILL_DATA = [
+  {
+    "topic": "phonetics",
+    "subtopic": "Articulators",
+    "template": "The ___ (also called the voice box or Adam's apple) is located between the pharynx and the trachea and contains the vocal cords.",
+    "blanks": [
+      [
+        "larynx"
+      ]
+    ],
+    "explanation": "The larynx houses the vocal cords between the pharynx and the trachea."
+  },
+  {
+    "topic": "phonetics",
+    "subtopic": "Articulators",
+    "template": "The ___ is the most important speech organ because it has the greatest variety of movement, and it is divided into five parts: tip, blade, front, back, and ___.",
+    "blanks": [
+      [
+        "tongue"
+      ],
+      [
+        "root",
+        "radix"
+      ]
+    ],
+    "explanation": "The tongue is divided into 5 parts: tip, blade, front, back, and root."
+  },
+  {
+    "topic": "phonetics",
+    "subtopic": "Oral vs. Nasal",
+    "template": "In the production of oral sounds, the soft palate (velum) is ___, blocking off the nasal cavity so air escapes only through the mouth.",
+    "blanks": [
+      [
+        "raised",
+        "lifted",
+        "elevated"
+      ]
+    ],
+    "explanation": "Raised soft palate = oral sounds; lowered soft palate = nasal sounds."
+  },
+  {
+    "topic": "phonetics",
+    "subtopic": "Oral vs. Nasal",
+    "template": "In the production of nasal sounds, the soft palate is ___. There are only ___ nasal consonant phonemes in English (/m, n, ŋ/).",
+    "blanks": [
+      [
+        "lowered",
+        "dropped"
+      ],
+      [
+        "three",
+        "3"
+      ]
+    ],
+    "explanation": "With a lowered velum and oral closure, air escapes through the nose. English has exactly 3 nasal consonants."
+  },
+  {
+    "topic": "phonetics",
+    "subtopic": "Voicing",
+    "template": "When the vocal cords come together and the airstream makes them vibrate, we produce ___ sounds; when they are drawn apart (open), we produce ___ sounds.",
+    "blanks": [
+      [
+        "voiced"
+      ],
+      [
+        "voiceless",
+        "unvoiced"
+      ]
+    ],
+    "explanation": "Vocal cord vibration distinguishes voiced sounds from voiceless sounds."
+  },
+  {
+    "topic": "phonetics",
+    "subtopic": "Consonants vs. Vowels",
+    "template": "Because initial /h/ ('hay') and /w/ ('way') do not obstruct airflow more than vowels do, sounds must also be classified by their ___ in the syllable.",
+    "blanks": [
+      [
+        "distribution",
+        "position"
+      ]
+    ],
+    "explanation": "Phonological distribution in the syllable (edges vs. nucleus) resolves articulatory borderline cases."
+  },
+  {
+    "topic": "phonetics",
+    "subtopic": "Consonant Notation",
+    "template": "The standard 3-part order for describing an English consonant is: ___ + Place of articulation + ___ of articulation.",
+    "blanks": [
+      [
+        "voicing"
+      ],
+      [
+        "manner"
+      ]
+    ],
+    "explanation": "V-P-M: Voicing + Place of articulation + Manner of articulation (e.g., /s/ = voiceless alveolar fricative)."
+  },
+  {
+    "topic": "phonetics",
+    "subtopic": "Manner of Articulation",
+    "template": "An ___ (such as /tʃ/ or /dʒ/) consists of a stop immediately followed by a ___ fricative (articulated at the same place).",
+    "blanks": [
+      [
+        "affricate"
+      ],
+      [
+        "homorganic"
+      ]
+    ],
+    "explanation": "Affricates combine a stop + a homorganic (same-place) fricative."
+  },
+  {
+    "topic": "phonetics",
+    "subtopic": "Manner of Articulation",
+    "template": "Fricatives are ___ consonants, which means you can continue making them as long as you have enough air in your lungs.",
+    "blanks": [
+      [
+        "continuant",
+        "continuants"
+      ]
+    ],
+    "explanation": "Unlike stops, fricatives narrow rather than completely block the airstream, making them continuants."
+  },
+  {
+    "topic": "phonetics",
+    "subtopic": "Place of Articulation",
+    "template": "Consonants produced by raising the back of the tongue against the soft palate (/k, g, ŋ/) are called ___ consonants.",
+    "blanks": [
+      [
+        "velar"
+      ]
+    ],
+    "explanation": "Velum = soft palate, so /k, g, ŋ/ are velar consonants."
+  },
+  {
+    "topic": "phonetics",
+    "subtopic": "Vowels",
+    "template": "English long vowels differ from short vowels not only in ___ but also in ___, resulting from differences in tongue shapes and lip positions.",
+    "blanks": [
+      [
+        "length",
+        "duration"
+      ],
+      [
+        "quality"
+      ]
+    ],
+    "explanation": "Long and short vowels contrast in both length and vowel quality."
+  },
+  {
+    "topic": "phonetics",
+    "subtopic": "Diphthongs",
+    "template": "The 8 RP diphthongs are classified into ___ diphthongs (ending in /ə/) and ___ diphthongs (ending in /ɪ/ or /ʊ/).",
+    "blanks": [
+      [
+        "centring",
+        "centering"
+      ],
+      [
+        "closing"
+      ]
+    ],
+    "explanation": "Centring: /ɪə, eə, ʊə/. Closing: /eɪ, aɪ, ɔɪ, əʊ, aʊ/."
+  },
+  {
+    "topic": "phonetics",
+    "subtopic": "Phonemes",
+    "template": "A ___ is the smallest abstract segment of sound that can distinguish two words. In RP English, there are ___ phonemes in total.",
+    "blanks": [
+      [
+        "phoneme"
+      ],
+      [
+        "44",
+        "forty-four",
+        "forty four"
+      ]
+    ],
+    "explanation": "RP has 44 phonemes: 24 consonants and 20 vowels."
+  },
+  {
+    "topic": "phonetics",
+    "subtopic": "Minimal Pairs",
+    "template": "Two words with different meanings that differ by only one phoneme in the identical phonetic environment (e.g., pit/bit) are called a ___.",
+    "blanks": [
+      [
+        "minimal pair",
+        "minimal pairs"
+      ]
+    ],
+    "explanation": "Minimal pairs are the primary test linguists use to identify phonemes."
+  },
+  {
+    "topic": "phonetics",
+    "subtopic": "Allophones",
+    "template": "___ are concrete variants of a phoneme that occur in actual speech, conditioned by surrounding sounds or word position.",
+    "blanks": [
+      [
+        "allophones",
+        "allophone"
+      ]
+    ],
+    "explanation": "E.g., /t/ has allophones [tʰ] (tea), [t°] (stay), and [t̪] (get there)."
+  },
+  {
+    "topic": "phonetics",
+    "subtopic": "Transcription",
+    "template": "Phonetic (narrow) transcription uses square brackets [ ] and ___ (such as ʰ, ˜, ̪) to record precise phonetic details.",
+    "blanks": [
+      [
+        "diacritics",
+        "diacritic",
+        "diacritic marks"
+      ]
+    ],
+    "explanation": "Diacritics add fine phonetic detail like aspiration, nasalization, and dentalization."
+  },
+  {
+    "topic": "phonetics",
+    "subtopic": "Syllable Structure",
+    "template": "In an English syllable, the obligatory vowel center is the ___, which combines with the optional coda to form the ___.",
+    "blanks": [
+      [
+        "nucleus"
+      ],
+      [
+        "rhyme",
+        "rime"
+      ]
+    ],
+    "explanation": "Syllable = Onset (optional) + Rhyme (Nucleus + Coda)."
+  },
+  {
+    "topic": "phonetics",
+    "subtopic": "Syllable Division",
+    "template": "According to the Maximum Onset Principle, consonants are assigned to the ___ syllable as far as English phonotactics allow (e.g., extra → ek.strə).",
+    "blanks": [
+      [
+        "right-hand",
+        "right hand",
+        "right",
+        "following",
+        "second"
+      ]
+    ],
+    "explanation": "MOP maximizes the onset of the right-hand syllable within legal limits (max 3 onset C, max 4 coda C)."
+  },
+  {
+    "topic": "phonetics",
+    "subtopic": "Stress",
+    "template": "From the perception point of view, a stressed syllable has ___ created by four factors: loudness, length, ___, and vowel quality.",
+    "blanks": [
+      [
+        "prominence"
+      ],
+      [
+        "pitch"
+      ]
+    ],
+    "explanation": "Prominence = loudness + length + pitch + vowel quality."
+  },
+  {
+    "topic": "phonetics",
+    "subtopic": "Intonation",
+    "template": "Within a tone group, the single standout syllable carrying the major pitch change (usually marking new information) is called the ___.",
+    "blanks": [
+      [
+        "tonic syllable",
+        "nucleus"
+      ]
+    ],
+    "explanation": "The tonic syllable anchors the intonation contour of a tone group."
+  },
+  {
+    "topic": "morphology",
+    "subtopic": "Morphemes vs. Morphs",
+    "template": "The classification of morphemes into Grammatical and Lexical is based primarily on ___, whereas the classification of morphs into Free and Bound is based primarily on ___.",
+    "blanks": [
+      [
+        "meaning",
+        "semantics"
+      ],
+      [
+        "form"
+      ]
+    ],
+    "explanation": "Morphemes = Meaning (Grammatical vs. Lexical). Morphs = Form (Free vs. Bound)."
+  },
+  {
+    "topic": "morphology",
+    "subtopic": "Morpheme Classes",
+    "template": "Grammatical morphemes constitute ___ word classes (exhaustively listable), whereas lexical morphemes constitute ___ categories (new members can be added).",
+    "blanks": [
+      [
+        "closed"
+      ],
+      [
+        "open"
+      ]
+    ],
+    "explanation": "Function words & inflections = closed class; content words (N, V, Adj, Adv) = open class."
+  },
+  {
+    "topic": "morphology",
+    "subtopic": "Morphs",
+    "template": "A ___ is the concrete realization of a morpheme, while a morpheme is the smallest ___ unit in a language.",
+    "blanks": [
+      [
+        "morph"
+      ],
+      [
+        "meaningful"
+      ]
+    ],
+    "explanation": "Morpheme = abstract smallest meaningful unit; Morph = its concrete physical realization."
+  },
+  {
+    "topic": "morphology",
+    "subtopic": "Bound Roots",
+    "template": "Roots that cannot stand alone as single words (such as -vert in convert, -mit in transmit, and -ceive in receive) are called ___.",
+    "blanks": [
+      [
+        "bound roots",
+        "bound root",
+        "bound morphs"
+      ]
+    ],
+    "explanation": "Most English roots are free, but Latinate roots like -vert, -mit, -ceive are bound roots."
+  },
+  {
+    "topic": "morphology",
+    "subtopic": "Enclitics",
+    "template": "An ___ is a kind of contraction derived from an independent word that attaches to the preceding word (e.g., He'll, won't).",
+    "blanks": [
+      [
+        "enclitic"
+      ]
+    ],
+    "explanation": "English has two types of enclitics: auxiliary contractions ('ll, 've, 'd, 'm, 're) and negative -n't."
+  },
+  {
+    "topic": "morphology",
+    "subtopic": "Derivational vs. Inflectional",
+    "template": "In English, an inflectional affix is always a ___ and always occurs ___ (after any derivational affixes).",
+    "blanks": [
+      [
+        "suffix"
+      ],
+      [
+        "last",
+        "finally",
+        "at the end"
+      ]
+    ],
+    "explanation": "Derivational affixes can be prefixes or suffixes and always precede inflectional suffixes."
+  },
+  {
+    "topic": "morphology",
+    "subtopic": "Root, Base, Stem",
+    "template": "A ___ is a root plus associated derivational affixes to which derivational affixes are added; a ___ is a root plus derivational affixes to which inflectional affixes are added.",
+    "blanks": [
+      [
+        "base"
+      ],
+      [
+        "stem"
+      ]
+    ],
+    "explanation": "In 'engagements': gage = root, engage = base (for -ment), engagement = stem (for -s)."
+  },
+  {
+    "topic": "morphology",
+    "subtopic": "Two Types of Analysis",
+    "template": "___ analysis splits words into concrete morphs (formal divisions), whereas ___ analysis splits words into abstract units of meaning in { }.",
+    "blanks": [
+      [
+        "morphological"
+      ],
+      [
+        "morphemic"
+      ]
+    ],
+    "explanation": "Morphological → morphs (men/'s); Morphemic → morphemes ({MAN}+{pl}+{poss})."
+  },
+  {
+    "topic": "morphology",
+    "subtopic": "Derivation (Prefixes)",
+    "template": "Most English prefixes change only the meaning of the root. The only three class-changing prefixes are a-, ___, and ___.",
+    "blanks": [
+      [
+        "be-",
+        "be"
+      ],
+      [
+        "en-",
+        "en",
+        "em-",
+        "em"
+      ]
+    ],
+    "explanation": "a- (asleep), be- (befriend), and en- (enlarge) are the only 3 class-changing prefixes."
+  },
+  {
+    "topic": "morphology",
+    "subtopic": "Circumfix",
+    "template": "An affix attached simultaneously to both the beginning and the end of a root (as in en-light-en) is called a ___.",
+    "blanks": [
+      [
+        "circumfix"
+      ]
+    ],
+    "explanation": "Unlike prefixes (front) and suffixes (end), a circumfix wraps around both sides of a root."
+  },
+  {
+    "topic": "morphology",
+    "subtopic": "Reduplication",
+    "template": "In ___ reduplication (flip-flop, zig-zag), the vowel alternates while the consonants stay identical; in ___ reduplication (roly-poly), the consonants change while the vowel stays the same.",
+    "blanks": [
+      [
+        "ablaut"
+      ],
+      [
+        "rhyme"
+      ]
+    ],
+    "explanation": "The 3 types of reduplication are Exact (so-so), Ablaut (flip-flop), and Rhyme (roly-poly)."
+  },
+  {
+    "topic": "morphology",
+    "subtopic": "Conversion",
+    "template": "___ (or function shift) converts one part of speech to another without adding an overt affix—in other words, a ___ derivational suffix is added.",
+    "blanks": [
+      [
+        "conversion"
+      ],
+      [
+        "zero",
+        "0"
+      ]
+    ],
+    "explanation": "Conversion is also known as zero derivation (e.g., bottle N → to bottle V)."
+  },
+  {
+    "topic": "morphology",
+    "subtopic": "Commonization",
+    "template": "___ is a special kind of function shift in which a proper noun is converted into a common word (e.g., cashmere, china, pasteurize).",
+    "blanks": [
+      [
+        "commonization",
+        "commonisation"
+      ]
+    ],
+    "explanation": "Proper nouns become common nouns, verbs, or adjectives via commonization."
+  },
+  {
+    "topic": "morphology",
+    "subtopic": "Compounding",
+    "template": "In English compounds, the word class is determined by the ___ head, while primary stress is carried by the ___ element.",
+    "blanks": [
+      [
+        "rightmost",
+        "right",
+        "right-hand"
+      ],
+      [
+        "leftmost",
+        "left",
+        "first"
+      ]
+    ],
+    "explanation": "Rightmost = syntactic head; Leftmost = primary stress (converted compounds are exceptions)."
+  },
+  {
+    "topic": "morphology",
+    "subtopic": "Compounds vs. Phrases",
+    "template": "Compounds are modified ___ (manhole → manholes), whereas phrases are modified ___ (man-of-war → men-of-war).",
+    "blanks": [
+      [
+        "externally"
+      ],
+      [
+        "internally"
+      ]
+    ],
+    "explanation": "External modification and single primary stress distinguish compounds from syntactic phrases."
+  },
+  {
+    "topic": "morphology",
+    "subtopic": "Blending",
+    "template": "___ is accomplished by taking the beginning of one word and joining it to the end of another (e.g., smoke + fog → smog).",
+    "blanks": [
+      [
+        "blending"
+      ]
+    ],
+    "explanation": "Blending fuses parts of two words (e.g., motel, brunch, gasohol, docudrama)."
+  },
+  {
+    "topic": "morphology",
+    "subtopic": "Back Formation",
+    "template": "___ is the opposite of derivation: a word of one class is reduced to form a word of another class (e.g., emotion → emote, peddler → peddle).",
+    "blanks": [
+      [
+        "back formation",
+        "back-formation",
+        "backformation"
+      ]
+    ],
+    "explanation": "Back formation strips a real or supposed affix and changes the word class."
+  },
+  {
+    "topic": "morphology",
+    "subtopic": "Clipping",
+    "template": "___ deliberately drops part of a word while retaining the ___ meaning and the ___ word class (e.g., refrigerator → fridge).",
+    "blanks": [
+      [
+        "clipping"
+      ],
+      [
+        "same"
+      ],
+      [
+        "same"
+      ]
+    ],
+    "explanation": "Unlike back formation, clipping keeps the exact same meaning and part of speech."
+  },
+  {
+    "topic": "morphology",
+    "subtopic": "Acronyms vs. Initialisms",
+    "template": "In ___, initial letters are pronounced as a single word (NATO, radar); in ___, initial letters are pronounced as individual letters (a.m., B.C., COD).",
+    "blanks": [
+      [
+        "acronyms",
+        "acronym"
+      ],
+      [
+        "initialisms",
+        "initialism"
+      ]
+    ],
+    "explanation": "Acronyms = read as a word; Initialisms = spelled out letter by letter."
+  },
+  {
+    "topic": "morphology",
+    "subtopic": "Root Creation",
+    "template": "Root creation invents an entirely new root morpheme, including brand names, literary coinages, and ___ words that imitate natural or animal sounds.",
+    "blanks": [
+      [
+        "onomatopoeic",
+        "onomatopoeia"
+      ]
+    ],
+    "explanation": "Onomatopoeic words (meow, buzz, splash) imitate real-world sounds."
+  },
+  {
+    "topic": "categories",
+    "subtopic": "Means of Expression",
+    "template": "Grammatical categories in English are expressed by three means: inflection ('The Queen's arrival'), ___ ('The arrival of the Queen'), and ___ ('The dog bit Bao').",
+    "blanks": [
+      [
+        "periphrasis"
+      ],
+      [
+        "word order"
+      ]
+    ],
+    "explanation": "Inflection (affixation), periphrasis (function words/phrases), and word order are the 3 grammatical means."
+  },
+  {
+    "topic": "categories",
+    "subtopic": "Word Classes",
+    "template": "Determiners include four subtypes: articles, ___, demonstratives (this/these), and possessives (my/his).",
+    "blanks": [
+      [
+        "quantifiers",
+        "quantifier"
+      ]
+    ],
+    "explanation": "Quantifiers (some, all, every, both, each) are one of the 4 determiner subtypes."
+  },
+  {
+    "topic": "categories",
+    "subtopic": "Number",
+    "template": "___ number incorporates both singular and plural when the speaker does not want to specify number.",
+    "blanks": [
+      [
+        "generic"
+      ]
+    ],
+    "explanation": "Generic number refers to a whole class without specifying singular vs. plural."
+  },
+  {
+    "topic": "categories",
+    "subtopic": "Gender",
+    "template": "English has a ___ gender system (as opposed to grammatical gender), and gender is inflected only in the ___ person personal pronouns.",
+    "blanks": [
+      [
+        "natural"
+      ],
+      [
+        "3rd",
+        "third"
+      ]
+    ],
+    "explanation": "Only he/she/it inflect for natural gender; in nouns, gender is mostly covert."
+  },
+  {
+    "topic": "categories",
+    "subtopic": "Case",
+    "template": "The three grammatical cases in English are ___ (I, who), ___ (my/mine, 's, of NP), and Objective (me, whom).",
+    "blanks": [
+      [
+        "nominative",
+        "subjective"
+      ],
+      [
+        "genitive",
+        "possessive"
+      ]
+    ],
+    "explanation": "Nominative (subject), Genitive (possessive), and Objective (object)."
+  },
+  {
+    "topic": "categories",
+    "subtopic": "Double Genitive",
+    "template": "In a double genitive ('a friend of Rosa's'), the noun with 'of' must be ___ and the noun with 's must be ___.",
+    "blanks": [
+      [
+        "indefinite"
+      ],
+      [
+        "human",
+        "animate"
+      ]
+    ],
+    "explanation": "Both rules are required (*the friend of Rosa's and *a leg of the table's are ungrammatical)."
+  },
+  {
+    "topic": "categories",
+    "subtopic": "Definiteness",
+    "template": "The definite article 'the' denotes a referent that is known/identified (including ___ reference for something previously mentioned), whereas 'a/an' denotes a ___ referent.",
+    "blanks": [
+      [
+        "anaphoric"
+      ],
+      [
+        "novel",
+        "new",
+        "unfamiliar",
+        "indefinite",
+        "unknown"
+      ]
+    ],
+    "explanation": "Anaphoric 'the' points back to a previously mentioned referent."
+  },
+  {
+    "topic": "categories",
+    "subtopic": "Degree",
+    "template": "The three degrees of adjectives/adverbs are ___, comparative (one of two items), and ___ (one of three or more items).",
+    "blanks": [
+      [
+        "positive"
+      ],
+      [
+        "superlative"
+      ]
+    ],
+    "explanation": "Positive (root), Comparative (-er/more), Superlative (-est/most)."
+  },
+  {
+    "topic": "categories",
+    "subtopic": "Tense",
+    "template": "The only tense distinction expressed inflectionally in English is between ___ and ___; the future is expressed periphrastically.",
+    "blanks": [
+      [
+        "present"
+      ],
+      [
+        "past"
+      ]
+    ],
+    "explanation": "English has two inflectional tenses (present & past) and expresses future periphrastically."
+  },
+  {
+    "topic": "categories",
+    "subtopic": "Past Tense Uses",
+    "template": "Besides past events and past habits, the past tense is used non-temporally for ___ ('I wanted to ask...') and for ___ situations ('If I knew...').",
+    "blanks": [
+      [
+        "politeness",
+        "polite"
+      ],
+      [
+        "hypothetical",
+        "unreal"
+      ]
+    ],
+    "explanation": "Past tense does not always mean past time—it also marks politeness and hypotheticality."
+  },
+  {
+    "topic": "categories",
+    "subtopic": "Progressive Aspect",
+    "template": "The ___ aspect (be + present participle) presents an action as in progress, ongoing, and ___.",
+    "blanks": [
+      [
+        "progressive",
+        "continuous"
+      ],
+      [
+        "incomplete",
+        "unfinished"
+      ]
+    ],
+    "explanation": "Progressive denotes a continuous activity, a repeated activity, or a process leading to an endpoint."
+  },
+  {
+    "topic": "categories",
+    "subtopic": "Perfect Aspect",
+    "template": "The perfect aspect (have + past participle) presents the '___ relevance' of a past event.",
+    "blanks": [
+      [
+        "current",
+        "present"
+      ]
+    ],
+    "explanation": "Current relevance is shown either by continuation to the present or by present results."
+  },
+  {
+    "topic": "categories",
+    "subtopic": "Perfect Subtypes",
+    "template": "'I have lived here since childhood' is the ___ perfect, whereas 'She has recovered from the flu' is the ___ perfect.",
+    "blanks": [
+      [
+        "continuative"
+      ],
+      [
+        "resultative"
+      ]
+    ],
+    "explanation": "Continuative continues into the present; Resultative highlights present results."
+  },
+  {
+    "topic": "categories",
+    "subtopic": "Mood",
+    "template": "Mood indicates the speaker's attitude toward fact (___ mood) versus non-fact (___ and imperative moods).",
+    "blanks": [
+      [
+        "indicative"
+      ],
+      [
+        "subjunctive"
+      ]
+    ],
+    "explanation": "Indicative = fact; Subjunctive & Imperative = non-fact."
+  },
+  {
+    "topic": "categories",
+    "subtopic": "Imperative Mood",
+    "template": "The ___ mood is a subclass of the subjunctive that expresses direct commands using a ___ sentence and bare verb.",
+    "blanks": [
+      [
+        "imperative"
+      ],
+      [
+        "subjectless"
+      ]
+    ],
+    "explanation": "Imperatives omit the subject ('Close the door!') and take the bare verb form."
+  },
+  {
+    "topic": "categories",
+    "subtopic": "Voice",
+    "template": "In English, passive voice is expressed either by 'be + past participle' or by '___ + past participle', and the grammatical subject is ___ by the action.",
+    "blanks": [
+      [
+        "get"
+      ],
+      [
+        "affected",
+        "acted upon"
+      ]
+    ],
+    "explanation": "Both 'be + pp' and 'get + pp' form the passive voice."
+  },
+  {
+    "topic": "syntax",
+    "subtopic": "Noun Phrase",
+    "template": "In a Noun Phrase (NP), apart from its ___, all other constituents (pre-modifiers and post-modifiers) are optional.",
+    "blanks": [
+      [
+        "head",
+        "head noun"
+      ]
+    ],
+    "explanation": "Only the head noun or pronoun is obligatory in an NP."
+  },
+  {
+    "topic": "syntax",
+    "subtopic": "Verb Complementation",
+    "template": "Intensive (linking) verbs take either a subject complement (pattern ___) or an obligatory adverbial (pattern ___).",
+    "blanks": [
+      [
+        "svcs",
+        "svc"
+      ],
+      [
+        "sva"
+      ]
+    ],
+    "explanation": "He is lovely (SVCs); He is out of the office (SVA)."
+  },
+  {
+    "topic": "syntax",
+    "subtopic": "Verb Complementation",
+    "template": "A ___ verb takes two objects (SVOO: 'He sent me an e-mail'), whereas a ___ verb takes O + Co or O + obligatory A (SVOCo / SVOA).",
+    "blanks": [
+      [
+        "di-transitive",
+        "ditransitive"
+      ],
+      [
+        "complex-transitive",
+        "complex transitive"
+      ]
+    ],
+    "explanation": "Extensive transitive verbs split into mono-transitive, di-transitive, and complex-transitive."
+  },
+  {
+    "topic": "syntax",
+    "subtopic": "Finite Clauses",
+    "template": "A ___ clause contains a subject and a verb phrase having tense, person & number ___, and mood.",
+    "blanks": [
+      [
+        "finite"
+      ],
+      [
+        "concord",
+        "agreement"
+      ]
+    ],
+    "explanation": "Finite verb phrases show tense, subject-verb concord, and mood."
+  },
+  {
+    "topic": "syntax",
+    "subtopic": "Non-finite Clauses",
+    "template": "The four subtypes of non-finite clauses are: to-infinitive, bare infinitive (without to), ___-participle, and ___-participle.",
+    "blanks": [
+      [
+        "-ing",
+        "ing"
+      ],
+      [
+        "-ed",
+        "ed"
+      ]
+    ],
+    "explanation": "Non-finite clauses lack finite tense and subject-verb agreement."
+  },
+  {
+    "topic": "syntax",
+    "subtopic": "Verbless Clauses",
+    "template": "Verbless clauses are formed either by the ___ of the verb 'be' ('Whether right or wrong...') or by the ___ of non-finite clauses ('Too nervous to reply...').",
+    "blanks": [
+      [
+        "ellipsis",
+        "omission"
+      ],
+      [
+        "reduction"
+      ]
+    ],
+    "explanation": "Both mechanisms leave a clause without an overt verb."
+  },
+  {
+    "topic": "syntax",
+    "subtopic": "Clause Function",
+    "template": "In terms of clause function, dependent clauses are divided into three types: ___, adverbial, and ___ clauses.",
+    "blanks": [
+      [
+        "nominal",
+        "noun"
+      ],
+      [
+        "adjectival",
+        "relative"
+      ]
+    ],
+    "explanation": "Nominal (NP-like), Adverbial (AdvP-like), and Adjectival/Relative (AdjP-like)."
+  },
+  {
+    "topic": "syntax",
+    "subtopic": "Complement of NP vs. Relative",
+    "template": "In 'The fact that he lied shocked us', 'that he lied' is a ___ of NP because 'that' CANNOT be replaced by '___'.",
+    "blanks": [
+      [
+        "complement",
+        "appositive"
+      ],
+      [
+        "which"
+      ]
+    ],
+    "explanation": "If 'that' cannot be replaced by 'which' and the inner clause is complete, it is a Complement of NP (Appositive)."
+  }
+];
+
 const TF_DATA = [
   {
     "topic": "phonetics",
@@ -1077,528 +2047,5 @@ const MATCH_DATA = [
     "topic": "syntax",
     "term": "Adjectival (Relative) Clause",
     "def": "A dependent clause functioning as a post-modifier of a noun phrase."
-  }
-];
-
-const MCQ_DATA = [
-  {
-    "topic": "phonetics",
-    "category": "Phonetic Description",
-    "question": "Which IPA symbol is described as a 'voiced palato-alveolar affricate'?",
-    "options": [
-      "/tʃ/",
-      "/dʒ/",
-      "/ʒ/",
-      "/ʃ/"
-    ],
-    "answer": 1,
-    "explanation": "/dʒ/ is voiced, palato-alveolar, and an affricate (e.g., 'judge'). /tʃ/ is voiceless; /ʒ/ and /ʃ/ are fricatives."
-  },
-  {
-    "topic": "phonetics",
-    "category": "Phonetic Description",
-    "question": "Which IPA symbol is described as a 'voiceless (inter-)dental fricative'?",
-    "options": [
-      "/ð/",
-      "/θ/",
-      "/s/",
-      "/f/"
-    ],
-    "answer": 1,
-    "explanation": "/θ/ (as in 'thin', 'cloth') is a voiceless dental fricative. /ð/ (as in 'this', 'clothe') is voiced."
-  },
-  {
-    "topic": "phonetics",
-    "category": "Vowel Description",
-    "question": "How is the diphthong /əʊ/ described in terms of tongue glide?",
-    "options": [
-      "Low central to high front diphthong",
-      "Mid central to high back diphthong",
-      "Mid front to mid central diphthong",
-      "Low central to high back diphthong"
-    ],
-    "answer": 1,
-    "explanation": "/əʊ/ starts at mid central /ə/ and glides toward high back /ʊ/ (a closing diphthong)."
-  },
-  {
-    "topic": "phonetics",
-    "category": "Odd One Out",
-    "question": "Find the ODD ONE OUT among these sounds: /p/, /t/, /k/, /m/",
-    "options": [
-      "/p/",
-      "/t/",
-      "/k/",
-      "/m/"
-    ],
-    "answer": 3,
-    "explanation": "/m/ is a voiced nasal, whereas /p, t, k/ are all voiceless oral stops (plosives)."
-  },
-  {
-    "topic": "phonetics",
-    "category": "Odd One Out",
-    "question": "Find the ODD ONE OUT among these vowels: /uː/, /ʊ/, /ɔː/, /iː/",
-    "options": [
-      "/uː/",
-      "/ʊ/",
-      "/ɔː/",
-      "/iː/"
-    ],
-    "answer": 3,
-    "explanation": "/iː/ is a FRONT UNROUNDED vowel, while /uː, ʊ, ɔː/ are all BACK ROUNDED vowels."
-  },
-  {
-    "topic": "phonetics",
-    "category": "Minimal Pairs",
-    "question": "Which of the following pairs is a TRUE minimal pair in RP English?",
-    "options": [
-      "knight – night",
-      "pin – spin",
-      "map – nap",
-      "cat – acts"
-    ],
-    "answer": 2,
-    "explanation": "map (/mæp/) and nap (/næp/) differ by exactly one phoneme (/m/ vs /n/) in the identical initial position."
-  },
-  {
-    "topic": "phonetics",
-    "category": "Allophones",
-    "question": "In the phrase 'get there', the /t/ is pronounced as [t̪]. Which phonetic detail does this diacritic show?",
-    "options": [
-      "Aspiration",
-      "Dentalization",
-      "Nasalization",
-      "Devoicing"
-    ],
-    "answer": 1,
-    "explanation": "Before the dental fricative /ð/, alveolar /t/ assimilates to dental [t̪] (dentalization)."
-  },
-  {
-    "topic": "phonetics",
-    "category": "Syllable Structure",
-    "question": "In the word 'button' (/ˈbʌtn̩/), what special role does /n/ play in the second syllable?",
-    "options": [
-      "Zero onset",
-      "Syllabic consonant (nucleus)",
-      "Ambisyllabic coda",
-      "Consonant cluster"
-    ],
-    "answer": 1,
-    "explanation": "/n/ acts as a syllabic consonant—forming the nucleus of the second syllable without a vowel."
-  },
-  {
-    "topic": "phonetics",
-    "category": "Stress Functions",
-    "question": "The contrast between ˈblackboard (compound) and ˈblack ˈboard (phrase) illustrates which function of stress?",
-    "options": [
-      "Distinguishing parts of speech",
-      "Distinguishing a word from a phrase",
-      "Distinguishing derivationally related words",
-      "Signaling new vs. old information"
-    ],
-    "answer": 1,
-    "explanation": "Compounds carry one primary stress on the leftmost element (ˈblackboard), while phrases carry two primary stresses (ˈblack ˈboard)."
-  },
-  {
-    "topic": "phonetics",
-    "category": "Intonation",
-    "question": "Which intonation pattern is typically used for Yes/No questions, listing items, and signaling continuity?",
-    "options": [
-      "Long falling",
-      "Rising",
-      "Rising-falling",
-      "Short falling"
-    ],
-    "answer": 1,
-    "explanation": "Rising intonation signals questioning, lack of finality, listing, continuity, or encouragement."
-  },
-  {
-    "topic": "phonetics",
-    "category": "Syllabification",
-    "question": "Using the Maximum Onset Principle, how should 'extreme' (/ɪkstriːm/) be divided?",
-    "options": [
-      "ɪ.kstriːm",
-      "ɪk.striːm",
-      "ɪks.triːm",
-      "ɪkst.riːm"
-    ],
-    "answer": 1,
-    "explanation": "ɪk.striːm maximizes the legal 3-consonant onset 'str-' and avoids the illegal 4-consonant onset 'kstr-'."
-  },
-  {
-    "topic": "phonetics",
-    "category": "Speech Organs",
-    "question": "Which articulator is considered the most important speech organ because it has the greatest variety of movement?",
-    "options": [
-      "The lips",
-      "The soft palate",
-      "The tongue",
-      "The larynx"
-    ],
-    "answer": 2,
-    "explanation": "The tongue (tip, blade, front, back, root) has the greatest mobility and shapes almost all consonants and vowels."
-  },
-  {
-    "topic": "morphology",
-    "category": "Word Formation",
-    "question": "Which word formation process produced the word 'brunch' (breakfast + lunch)?",
-    "options": [
-      "Compounding",
-      "Blending",
-      "Clipping",
-      "Back formation"
-    ],
-    "answer": 1,
-    "explanation": "Blending joins the beginning of one word (br-) with the end of another (-unch)."
-  },
-  {
-    "topic": "morphology",
-    "category": "Word Formation",
-    "question": "Which word formation process produced 'emote' (from 'emotion') and 'edit' (from 'editor')?",
-    "options": [
-      "Clipping",
-      "Conversion",
-      "Back formation",
-      "Derivation"
-    ],
-    "answer": 2,
-    "explanation": "Back formation removes a real or supposed affix to create a word of a DIFFERENT word class (N → V)."
-  },
-  {
-    "topic": "morphology",
-    "category": "Word Formation",
-    "question": "Which word formation process produced 'fridge' (from 'refrigerator') and 'flu' (from 'influenza')?",
-    "options": [
-      "Back formation",
-      "Clipping",
-      "Blending",
-      "Initialism"
-    ],
-    "answer": 1,
-    "explanation": "Clipping drops part of a word while keeping the SAME meaning and the SAME word class (noun)."
-  },
-  {
-    "topic": "morphology",
-    "category": "Word Formation",
-    "question": "Which of the following is an INITIALISM (pronounced letter by letter) rather than an acronym?",
-    "options": [
-      "NATO",
-      "IELTS",
-      "radar",
-      "COD"
-    ],
-    "answer": 3,
-    "explanation": "COD (Cash on Delivery) is pronounced /siː əʊ diː/ (letter by letter). NATO, IELTS, and radar are pronounced as words (acronyms)."
-  },
-  {
-    "topic": "morphology",
-    "category": "Word Formation",
-    "question": "Which of the following pairs illustrates RHYME reduplication?",
-    "options": [
-      "flip-flop",
-      "fifty-fifty",
-      "roly-poly",
-      "tick-tock"
-    ],
-    "answer": 2,
-    "explanation": "In 'roly-poly', the initial consonant changes while the vowel stays the same (rhyme reduplication). 'flip-flop' & 'tick-tock' are ablaut; 'fifty-fifty' is exact."
-  },
-  {
-    "topic": "morphology",
-    "category": "Word Formation",
-    "question": "The word 'cashmere' (from the region Kashmir) is an example of:",
-    "options": [
-      "Commonization",
-      "Back formation",
-      "Blending",
-      "Root creation"
-    ],
-    "answer": 0,
-    "explanation": "Commonization is a special type of function shift converting a proper noun into a common word."
-  },
-  {
-    "topic": "morphology",
-    "category": "Derivation",
-    "question": "Which prefix below is one of the ONLY THREE English prefixes that can change a root's part of speech?",
-    "options": [
-      "un-",
-      "dis-",
-      "re-",
-      "be-"
-    ],
-    "answer": 3,
-    "explanation": "Only a- (asleep), be- (befriend), and en- (enlarge) change part of speech; un-, dis-, and re- only change meaning."
-  },
-  {
-    "topic": "morphology",
-    "category": "Root / Base / Stem",
-    "question": "In the word 'engagements' (en-gage-ment-s), what is the STEM to which the inflectional suffix '-s' attaches?",
-    "options": [
-      "gage",
-      "engage",
-      "engagement",
-      "en-"
-    ],
-    "answer": 2,
-    "explanation": "'gage' = Root; 'engage' = Base (for derivational -ment); 'engagement' = Stem (for inflectional -s)."
-  },
-  {
-    "topic": "morphology",
-    "category": "Morphs & Morphemes",
-    "question": "Which analysis is correct for the irregular plural noun 'mice'?",
-    "options": [
-      "2 morphs, 2 morphemes",
-      "1 morph, 2 morphemes: {MOUSE} + {pl}",
-      "1 morph, 1 morpheme: {MICE}",
-      "2 morphs, 1 morpheme"
-    ],
-    "answer": 1,
-    "explanation": "'mice' cannot be physically sliced into separate morphs (1 morph), but it expresses two abstract units of meaning: {MOUSE} + {pl}."
-  },
-  {
-    "topic": "morphology",
-    "category": "Morphs & Morphemes",
-    "question": "Which of the following contains a BOUND ROOT?",
-    "options": [
-      "unhappy",
-      "teachers",
-      "permit",
-      "blackboard"
-    ],
-    "answer": 2,
-    "explanation": "In 'permit', '-mit' (as in submit, transmit) is a bound root that cannot stand alone as an English word."
-  },
-  {
-    "topic": "morphology",
-    "category": "Word Structure",
-    "question": "Which word matches the structure: 'Bound prefix + Free root + Bound derivational suffix'?",
-    "options": [
-      "rewrite",
-      "teachers",
-      "misalignment",
-      "workers"
-    ],
-    "answer": 2,
-    "explanation": "mis- (bound prefix) + align (free root) + -ment (bound derivational suffix). 'rewrite' has no suffix; 'teachers' and 'workers' have no prefix and end in an inflectional suffix."
-  },
-  {
-    "topic": "morphology",
-    "category": "Compounds vs. Phrases",
-    "question": "Why is 'manholes' (not *menhole) proof that 'manhole' is a compound rather than a phrase?",
-    "options": [
-      "Compounds are modified externally at the end of the whole unit",
-      "Compounds carry two primary stresses",
-      "Compounds have no head",
-      "Compounds are modified internally"
-    ],
-    "answer": 0,
-    "explanation": "Compounds act as a single syntactic unit and take external inflection (manholes), unlike phrases such as 'men-of-war' (internal modification)."
-  },
-  {
-    "topic": "categories",
-    "category": "Means of Expression",
-    "question": "Compare 'The Queen's arrival' vs. 'The arrival of the Queen'. What grammatical means is used in 'The arrival of the Queen'?",
-    "options": [
-      "Inflection",
-      "Periphrasis",
-      "Conversion",
-      "Compounding"
-    ],
-    "answer": 1,
-    "explanation": "Periphrasis expresses a grammatical category (genitive case) using a phrase/function word ('of') instead of an inflectional ending ('s)."
-  },
-  {
-    "topic": "categories",
-    "category": "Word Classes",
-    "question": "Which of the following words belongs to the QUANTIFIER subtype of Determiners?",
-    "options": [
-      "those",
-      "every",
-      "their",
-      "the"
-    ],
-    "answer": 1,
-    "explanation": "'every' (like some, all, both, each) is a quantifier. 'those' = demonstrative, 'their' = possessive, 'the' = article."
-  },
-  {
-    "topic": "categories",
-    "category": "Case (Double Genitive)",
-    "question": "Which phrase violates the rules of the English Double Genitive?",
-    "options": [
-      "a friend of Rosa's",
-      "a book of John's",
-      "a leg of the table's",
-      "some relatives of my mother's"
-    ],
-    "answer": 2,
-    "explanation": "In a double genitive, the noun with 's must be HUMAN. 'the table' is inanimate, so '*a leg of the table's' is ungrammatical."
-  },
-  {
-    "topic": "categories",
-    "category": "Tense Uses",
-    "question": "In 'Hamlet dies at the end of the play', what use of the simple present tense is illustrated?",
-    "options": [
-      "Habitual",
-      "Plot summary",
-      "Instantaneous commentary",
-      "Information present"
-    ],
-    "answer": 1,
-    "explanation": "Retelling the events of a book, film, or play in the simple present is called the 'plot summary' use."
-  },
-  {
-    "topic": "categories",
-    "category": "Tense Uses",
-    "question": "In 'I was wondering if you could help me', why is the past tense used?",
-    "options": [
-      "To denote a past habit",
-      "To express non-temporal politeness",
-      "To express timeless truth",
-      "To denote a completed past event"
-    ],
-    "answer": 1,
-    "explanation": "English uses past tense forms (was wondering, wanted, could) non-temporally to soften requests and sound more polite."
-  },
-  {
-    "topic": "categories",
-    "category": "Aspect",
-    "question": "Which sentence illustrates the RESULTATIVE perfect aspect?",
-    "options": [
-      "I have lived here since childhood.",
-      "She has sung in the choir for 10 years.",
-      "She has recovered from the flu.",
-      "The child is finishing the puzzle."
-    ],
-    "answer": 2,
-    "explanation": "'She has recovered from the flu' highlights the present RESULT of a completed past event (she is healthy now). The first two are continuative."
-  },
-  {
-    "topic": "categories",
-    "category": "Aspect",
-    "question": "In 'The light was flashing', what specific meaning of the progressive aspect is expressed?",
-    "options": [
-      "A continuous single state",
-      "A repeated activity",
-      "A process leading to an endpoint",
-      "A timeless generic fact"
-    ],
-    "answer": 1,
-    "explanation": "With punctual verbs like 'flash', the progressive denotes a repeated activity occurring at that moment."
-  },
-  {
-    "topic": "categories",
-    "category": "Mood",
-    "question": "Identify the mood of the verb 'go' in: 'It is essential that he go immediately.'",
-    "options": [
-      "Indicative",
-      "Imperative",
-      "Subjunctive",
-      "Passive"
-    ],
-    "answer": 2,
-    "explanation": "The bare verb (lack of 3rd-person -s) in a 'that'-clause after 'essential' is a classic remnant of the Subjunctive mood."
-  },
-  {
-    "topic": "categories",
-    "category": "Definiteness",
-    "question": "In 'He is an Einstein', what function does the indefinite article 'an' perform?",
-    "options": [
-      "Anaphoric reference",
-      "Converting a proper noun into a common noun",
-      "Immediate socio-physical context",
-      "Unique referent"
-    ],
-    "answer": 1,
-    "explanation": "Using 'a/an' before a proper name ('an Einstein', 'a Picasso') converts it into a common noun meaning 'someone like Einstein'."
-  },
-  {
-    "topic": "categories",
-    "category": "Grammatical Categories",
-    "question": "Which group of grammatical categories belongs specifically to VERBS in English?",
-    "options": [
-      "Number, Gender, Case, Definiteness",
-      "Tense, Aspect, Mood, Voice",
-      "Degree, Case, Person, Definiteness",
-      "Gender, Degree, Voice, Number"
-    ],
-    "answer": 1,
-    "explanation": "Verbs carry Tense, Aspect, Mood, and Voice (plus limited Number/Person agreement). Degree is for Adj/Adv; Gender/Case/Definiteness are for Nouns/Pronouns."
-  },
-  {
-    "topic": "syntax",
-    "category": "Clause Patterns",
-    "question": "Identify the clause pattern of: 'He is out of the office.'",
-    "options": [
-      "SVCs",
-      "SVA (obligatory)",
-      "SVO",
-      "SVOA"
-    ],
-    "answer": 1,
-    "explanation": "'is' is an intensive verb followed by an obligatory place adverbial ('out of the office') → SVA."
-  },
-  {
-    "topic": "syntax",
-    "category": "Clause Patterns",
-    "question": "Identify the clause pattern of: 'The jury declared the defendant guilty.'",
-    "options": [
-      "SVO",
-      "SVOO",
-      "SVOCo",
-      "SVOA"
-    ],
-    "answer": 2,
-    "explanation": "'the defendant' = Direct Object (Od) and 'guilty' = Object Complement (Co) describing the defendant → SVOCo."
-  },
-  {
-    "topic": "syntax",
-    "category": "Dependent Clause Function",
-    "question": "What is the function of the clause in brackets: 'The rumor [that he resigned] spread fast'?",
-    "options": [
-      "Post-modifier of NP (Relative)",
-      "Complement of NP (Appositive)",
-      "Subject Complement (Cs)",
-      "Direct Object (Od)"
-    ],
-    "answer": 1,
-    "explanation": "'he resigned' is structurally complete and 'that' cannot be replaced by 'which' → Complement of NP (Appositive)."
-  },
-  {
-    "topic": "syntax",
-    "category": "Dependent Clause Function",
-    "question": "What is the function of the clause in brackets: 'The rumor [that he spread yesterday] was false'?",
-    "options": [
-      "Complement of NP (Appositive)",
-      "Post-modifier of NP (Adjectival)",
-      "Direct Object (Od)",
-      "Adverbial (A)"
-    ],
-    "answer": 1,
-    "explanation": "'that' acts as the object of 'spread' and can be replaced by 'which' ('The rumor which he spread') → Post-modifier of NP (Adjectival)."
-  },
-  {
-    "topic": "syntax",
-    "category": "Clause Types (Verb Phrase)",
-    "question": "Classify the bolded clause in: 'Whether right or wrong, he always dominates the argument.'",
-    "options": [
-      "Finite clause",
-      "Non-finite -ing clause",
-      "Verbless clause (ellipsis of 'be')",
-      "Independent clause"
-    ],
-    "answer": 2,
-    "explanation": "It omits 'he is' (ellipsis of 'be'), making it a Verbless clause."
-  },
-  {
-    "topic": "syntax",
-    "category": "Sentence Types",
-    "question": "Classify this sentence: 'Although she was exhausted, she finished the race, and she won gold.'",
-    "options": [
-      "Simple",
-      "Compound",
-      "Complex",
-      "Compound-Complex"
-    ],
-    "answer": 3,
-    "explanation": "It contains 2 independent clauses ('she finished...', 'she won...') + 1 dependent clause ('Although she was exhausted') → Compound-Complex."
   }
 ];

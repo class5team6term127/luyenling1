@@ -1,5 +1,5 @@
 /* =========================================
-   Linguistics 1 Review Hub — Clean Slate-Blue Theme
+   Linguistics 1 Study Hub — Clean Slate-Blue Theme (v3)
    ========================================= */
 :root {
   --primary: #8470FF;
@@ -14,6 +14,9 @@
   --success-bg: #ECFDF3;
   --error: #DC2626;
   --error-bg: #FEF2F2;
+  --warn-bg: #FFFBEB;
+  --warn-border: #FDE68A;
+  --warn-text: #92400E;
   --radius: 14px;
   --shadow: 0 4px 20px rgba(132, 112, 255, 0.08);
 }
@@ -28,7 +31,7 @@ body {
   font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--bg);
   color: var(--text);
-  line-height: 1.6;
+  line-height: 1.65;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -36,7 +39,7 @@ body {
 
 .container {
   width: 100%;
-  max-width: 960px;
+  max-width: 980px;
   margin: 0 auto;
   padding: 0 20px;
 }
@@ -45,7 +48,7 @@ body {
 .top-bar {
   border-bottom: 1px solid var(--border);
   background: var(--bg);
-  padding: 18px 0;
+  padding: 16px 0;
   position: sticky;
   top: 0;
   z-index: 20;
@@ -76,14 +79,14 @@ body {
 }
 
 .brand h1 {
-  font-size: 1.25rem;
+  font-size: 1.22rem;
   font-weight: 700;
   color: var(--text);
   line-height: 1.2;
 }
 
 .subtitle {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
   margin-top: 2px;
 }
@@ -93,12 +96,12 @@ body {
   color: var(--primary-dark);
   padding: 8px 16px;
   border-radius: 999px;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
 }
 
 /* Controls Card */
 .controls-card {
-  margin-top: 24px;
+  margin-top: 22px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -110,21 +113,38 @@ body {
 
 .mode-tabs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 10px;
 }
 
 .mode-btn {
   font-family: inherit;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  padding: 12px 14px;
+  padding: 11px 12px;
   border-radius: 10px;
   border: 1.5px solid var(--border);
   background: var(--bg);
   color: var(--text-muted);
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   transition: all 0.18s ease;
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
 }
 
 .mode-btn:hover {
@@ -137,6 +157,11 @@ body {
   border-color: var(--primary);
   color: #fff;
   box-shadow: 0 4px 12px rgba(132, 112, 255, 0.25);
+}
+
+.mode-btn.active .step-num {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
 }
 
 .filter-row {
@@ -155,9 +180,9 @@ body {
 
 .pill {
   font-family: inherit;
-  font-size: 0.82rem;
+  font-size: 0.81rem;
   font-weight: 500;
-  padding: 7px 14px;
+  padding: 7px 13px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--bg);
@@ -184,7 +209,7 @@ body {
   gap: 10px;
 }
 
-/* Custom Select with Chevron shifted neatly to the left */
+/* Custom Select with Chevron neatly shifted left */
 .select-input {
   appearance: none;
   -webkit-appearance: none;
@@ -221,23 +246,26 @@ body {
   display: none !important;
 }
 
-.progress-wrap {
-  margin-bottom: 14px;
+.progress-wrap,
+.theory-progress-bar {
+  margin-bottom: 16px;
 }
 
 .progress-meta {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   color: var(--text-muted);
   margin-bottom: 8px;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .topic-tag {
   background: var(--primary-soft);
   color: var(--primary-dark);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
   padding: 4px 10px;
   border-radius: 6px;
@@ -257,7 +285,256 @@ body {
   transition: width 0.25s ease;
 }
 
-/* Quiz Card */
+/* =========================================
+   SECTION 1: READ THEORY
+   ========================================= */
+.theory-tip {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.kw, .kw-sample {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+.theory-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.theory-card {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.18s ease;
+}
+
+.theory-card.reviewed {
+  border-color: #BBF7D0;
+}
+
+.theory-header {
+  width: 100%;
+  background: var(--surface);
+  border: none;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+}
+
+.theory-card.reviewed .theory-header {
+  background: #F6FEF9;
+}
+
+.theory-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.theory-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.theory-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.review-toggle {
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.review-toggle:hover {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.review-toggle.done {
+  background: var(--success-bg);
+  border-color: #86EFAC;
+  color: var(--success);
+}
+
+.chevron-icon {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  transition: transform 0.2s ease;
+}
+
+.theory-card.collapsed .chevron-icon {
+  transform: rotate(-90deg);
+}
+
+.theory-body {
+  padding: 20px 22px 22px;
+  border-top: 1px solid var(--border);
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.theory-card.collapsed .theory-body {
+  display: none;
+}
+
+.theory-body h4 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin: 14px 0 6px;
+}
+
+.theory-body h4:first-child {
+  margin-top: 0;
+}
+
+.theory-body ul {
+  padding-left: 20px;
+  margin-bottom: 10px;
+}
+
+.theory-body li {
+  margin-bottom: 6px;
+}
+
+.theory-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 12px;
+  font-size: 0.86rem;
+}
+
+.theory-table th,
+.theory-table td {
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.theory-table th {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+.theory-note {
+  background: var(--surface);
+  border-left: 3.5px solid var(--primary);
+  padding: 10px 14px;
+  border-radius: 0 8px 8px 0;
+  margin-top: 10px;
+  font-size: 0.87rem;
+  color: var(--text-muted);
+}
+
+/* =========================================
+   SECTION 2: FILL IN THE BLANKS
+   ========================================= */
+.fill-sentence {
+  font-size: 1.12rem;
+  line-height: 2.1;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+
+.blank-input {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  background: var(--primary-soft);
+  border: none;
+  border-bottom: 2.5px solid var(--primary);
+  border-radius: 6px 6px 0 0;
+  padding: 3px 10px;
+  margin: 0 4px;
+  min-width: 130px;
+  width: 165px;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+
+.blank-input:focus {
+  outline: none;
+  background: #ECE8FF;
+  border-bottom-color: var(--primary-dark);
+}
+
+.blank-input.correct {
+  background: var(--success-bg);
+  border-bottom-color: var(--success);
+  color: var(--success);
+}
+
+.blank-input.wrong {
+  background: var(--error-bg);
+  border-bottom-color: var(--error);
+  color: var(--error);
+}
+
+.fill-hint-box {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn-text);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  margin-bottom: 16px;
+}
+
+.fill-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-ghost {
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.btn-ghost:hover {
+  color: var(--primary-dark);
+  background: var(--primary-soft);
+}
+
+/* =========================================
+   QUIZ CARDS, TRUE/FALSE, MATCH
+   ========================================= */
 .quiz-card, .summary-card {
   background: var(--bg);
   border: 1px solid var(--border);
@@ -270,7 +547,7 @@ body {
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--text-muted);
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .statement-text {
@@ -311,63 +588,17 @@ body {
   cursor: default;
 }
 
-.tf-choice.correct,
-.mcq-option.correct {
+.tf-choice.correct {
   border-color: var(--success);
   background: var(--success-bg);
   color: var(--success);
 }
 
-.tf-choice.wrong,
-.mcq-option.wrong {
+.tf-choice.wrong {
   border-color: var(--error);
   background: var(--error-bg);
   color: var(--error);
 }
-
-/* Multiple Choice Options */
-.mcq-options {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.mcq-option {
-  font-family: inherit;
-  text-align: left;
-  font-size: 0.94rem;
-  font-weight: 500;
-  padding: 14px 16px;
-  border-radius: 12px;
-  border: 1.5px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  cursor: pointer;
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  line-height: 1.45;
-  transition: all 0.15s ease;
-}
-
-.mcq-option:hover:not(:disabled) {
-  border-color: var(--primary);
-  background: var(--primary-soft);
-  color: var(--primary-dark);
-}
-
-.mcq-option:disabled {
-  cursor: default;
-}
-
-.mcq-key {
-  font-weight: 700;
-  color: var(--primary);
-  flex-shrink: 0;
-}
-
-.mcq-option.correct .mcq-key { color: var(--success); }
-.mcq-option.wrong .mcq-key { color: var(--error); }
 
 /* Feedback Box */
 .feedback-box {
@@ -406,9 +637,9 @@ body {
 /* Buttons */
 .btn-primary {
   font-family: inherit;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  padding: 10px 20px;
+  padding: 9px 18px;
   border-radius: 10px;
   border: none;
   background: var(--primary);
@@ -423,9 +654,9 @@ body {
 
 .btn-outline {
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  padding: 8px 16px;
+  padding: 8px 15px;
   border-radius: 9px;
   border: 1.5px solid var(--border);
   background: var(--bg);
@@ -565,16 +796,24 @@ body {
   border-top: 1px solid var(--border);
 }
 
-@media (max-width: 720px) {
+@media (max-width: 780px) {
   .mode-tabs {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
   .match-grid,
-  .tf-buttons,
-  .mcq-options {
+  .tf-buttons {
     grid-template-columns: 1fr;
   }
   .quiz-card {
     padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mode-tabs {
+    grid-template-columns: 1fr;
+  }
+  .blank-input {
+    width: 140px;
   }
 }

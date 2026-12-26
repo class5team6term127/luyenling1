@@ -1,11 +1,12 @@
-# Linguistics 1 — Theory Review Web App (v2)
+# Linguistics 1 — Study & Practice Hub (v3)
 
-Web ôn tập lý thuyết **Introduction to Linguistics 1** (ULIS – VNU) gồm **3 chế độ luyện tập** (tổng cộng 233 mục câu hỏi, random toàn bộ câu hỏi và đáp án):
-1. **True – False** (103 câu có giải thích chi tiết + chế độ ôn lại câu sai).
-2. **Match Term & Definition** (90 cặp thuật ngữ – định nghĩa chia từng lượt 6 cặp).
-3. **Multiple Choice (Applied)** (40 câu trắc nghiệm vận dụng: Odd One Out, Word Formation, Phonetic Description, Grammatical Categories, Clause Patterns & Functions).
+Web tự học và ôn thi **Introduction to Linguistics 1** (ULIS – VNU) theo đúng lộ trình 4 bước:
+1. **Read Theory** (10 mô-đun lý thuyết tóm gọn theo tuần, có tô sáng từ khóa quan trọng & tích chọn "Mark Reviewed" lưu trên trình duyệt).
+2. **Fill in the Blanks** (64 câu điền từ khóa lý thuyết quan trọng — có gợi ý Hint, chấm linh hoạt nhiều đáp án đồng nghĩa, và chế độ ôn lại câu sai).
+3. **True / False** (103 câu có giải thích chi tiết + phím tắt T/F/Enter + ôn lại câu sai).
+4. **Match** (90 cặp thuật ngữ – định nghĩa chia lượt 6 cặp, tự xáo trộn hai cột).
 
-## Cách cập nhật / đưa lên GitHub Pages
-1. Giải nén file `.zip` này.
-2. Upload đè toàn bộ 6 file (`index.html`, `style.css`, `data.js`, `app.js`, `.nojekyll`, `README.md`) lên nhánh `main` của repo GitHub Pages.
-3. Đợi khoảng 1 phút rồi tải lại trang (`Cmd + Shift + R`) để thấy bản mới.
+## Cách cập nhật lên GitHub Pages
+1. Giải nén file `.zip`.
+2. Upload đè toàn bộ 6 file (`index.html`, `style.css`, `data.js`, `app.js`, `.nojekyll`, `README.md`) lên nhánh `main` của repo.
+3. Chờ ~1 phút rồi nhấn `Cmd + Shift + R` để tải phiên bản mới.

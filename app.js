@@ -1,13 +1,42 @@
 // =========================================
-// Linguistics 1 Theory Review — App Logic (v2)
+// Linguistics 1 Study Hub — App Logic (v3)
+// 1. Read Theory | 2. Fill in the Blanks | 3. True/False | 4. Match
 // =========================================
 
+const STORAGE_KEY = 'ling1_reviewed_modules_v3';
+
+function loadReviewedSet() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return new Set(raw ? JSON.parse(raw) : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function saveReviewedSet(set) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]));
+  } catch {}
+}
+
 const state = {
-  mode: 'tf',          // 'tf' | 'match' | 'mcq'
+  mode: 'theory',      // 'theory' | 'fill' | 'tf' | 'match'
   topic: 'all',        // 'all' | 'phonetics' | 'morphology' | 'categories' | 'syntax'
   batchSize: 20,
   sessionCorrect: 0,
   sessionTotal: 0,
+
+  // Theory state
+  reviewedIds: loadReviewedSet(),
+  allCollapsed: false,
+
+  // Fill in the Blanks state
+  fillQueue: [],
+  fillIndex: 0,
+  fillScore: 0,
+  fillWrongItems: [],
+  fillAnswered: false,
 
   // True/False state
   tfQueue: [],
@@ -23,14 +52,7 @@ const state = {
   selectedTermIdx: null,
   selectedDefIdx: null,
   matchedIds: new Set(),
-  matchMistakes: 0,
-
-  // MCQ state
-  mcqQueue: [],
-  mcqIndex: 0,
-  mcqScore: 0,
-  mcqWrongItems: [],
-  mcqAnswered: false
+  matchMistakes: 0
 };
 
 // DOM Elements
@@ -38,10 +60,43 @@ const els = {
   sessionScore: document.getElementById('session-score'),
   modeBtns: document.querySelectorAll('.mode-btn'),
   topicPills: document.querySelectorAll('.pill'),
+  practiceControls: document.getElementById('practice-controls'),
+  theoryControls: document.getElementById('theory-controls'),
   batchSelect: document.getElementById('batch-select'),
   restartBtn: document.getElementById('restart-btn'),
+  toggleAllTheoryBtn: document.getElementById('toggle-all-theory-btn'),
+  goToFillBtn: document.getElementById('go-to-fill-btn'),
 
-  // TF
+  // 1. Theory
+  theorySection: document.getElementById('theory-section'),
+  theoryProgressText: document.getElementById('theory-progress-text'),
+  theoryProgressFill: document.getElementById('theory-progress-fill'),
+  theoryList: document.getElementById('theory-list'),
+
+  // 2. Fill
+  fillSection: document.getElementById('fill-section'),
+  fillProgressText: document.getElementById('fill-progress-text'),
+  fillTopicBadge: document.getElementById('fill-topic-badge'),
+  fillProgressFill: document.getElementById('fill-progress-fill'),
+  fillCard: document.getElementById('fill-card'),
+  fillSubtopicLabel: document.getElementById('fill-subtopic-label'),
+  fillSentence: document.getElementById('fill-sentence'),
+  fillHintBox: document.getElementById('fill-hint-box'),
+  fillActions: document.getElementById('fill-actions'),
+  fillCheckBtn: document.getElementById('fill-check-btn'),
+  fillHintBtn: document.getElementById('fill-hint-btn'),
+  fillRevealBtn: document.getElementById('fill-reveal-btn'),
+  fillFeedback: document.getElementById('fill-feedback'),
+  fillFeedbackTitle: document.getElementById('fill-feedback-title'),
+  fillExplanation: document.getElementById('fill-explanation'),
+  fillNextBtn: document.getElementById('fill-next-btn'),
+  fillSummary: document.getElementById('fill-summary'),
+  fillFinalScore: document.getElementById('fill-final-score'),
+  fillSummaryMsg: document.getElementById('fill-summary-msg'),
+  fillRetryWrongBtn: document.getElementById('fill-retry-wrong-btn'),
+  fillNewRoundBtn: document.getElementById('fill-new-round-btn'),
+
+  // 3. TF
   tfSection: document.getElementById('tf-section'),
   tfProgressText: document.getElementById('tf-progress-text'),
   tfTopicBadge: document.getElementById('tf-topic-badge'),
@@ -60,7 +115,7 @@ const els = {
   tfRetryWrongBtn: document.getElementById('tf-retry-wrong-btn'),
   tfNewRoundBtn: document.getElementById('tf-new-round-btn'),
 
-  // Match
+  // 4. Match
   matchSection: document.getElementById('match-section'),
   matchRoundText: document.getElementById('match-round-text'),
   matchStatusText: document.getElementById('match-status-text'),
@@ -69,26 +124,7 @@ const els = {
   defsList: document.getElementById('defs-list'),
   matchRoundComplete: document.getElementById('match-round-complete'),
   matchDoneMsg: document.getElementById('match-done-msg'),
-  matchNextRoundBtn: document.getElementById('match-next-round-btn'),
-
-  // MCQ
-  mcqSection: document.getElementById('mcq-section'),
-  mcqProgressText: document.getElementById('mcq-progress-text'),
-  mcqTopicBadge: document.getElementById('mcq-topic-badge'),
-  mcqProgressFill: document.getElementById('mcq-progress-fill'),
-  mcqCard: document.getElementById('mcq-card'),
-  mcqCategoryLabel: document.getElementById('mcq-category-label'),
-  mcqQuestion: document.getElementById('mcq-question'),
-  mcqOptions: document.getElementById('mcq-options'),
-  mcqFeedback: document.getElementById('mcq-feedback'),
-  mcqFeedbackTitle: document.getElementById('mcq-feedback-title'),
-  mcqExplanation: document.getElementById('mcq-explanation'),
-  mcqNextBtn: document.getElementById('mcq-next-btn'),
-  mcqSummary: document.getElementById('mcq-summary'),
-  mcqFinalScore: document.getElementById('mcq-final-score'),
-  mcqSummaryMsg: document.getElementById('mcq-summary-msg'),
-  mcqRetryWrongBtn: document.getElementById('mcq-retry-wrong-btn'),
-  mcqNewRoundBtn: document.getElementById('mcq-new-round-btn')
+  matchNextRoundBtn: document.getElementById('match-next-round-btn')
 };
 
 function shuffle(arr) {
@@ -98,6 +134,14 @@ function shuffle(arr) {
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;
+}
+
+function normalizeAnswer(str) {
+  return str
+    .toLowerCase()
+    .trim()
+    .replace(/['"`]/g, '')
+    .replace(/\s+/g, ' ');
 }
 
 function updateGlobalScore() {
@@ -110,7 +154,226 @@ function getSummaryMessage(pct) {
   return 'Good warm-up! Hit "Review Mistakes Only" to drill the tricky ones.';
 }
 
-// ---------- TRUE / FALSE ENGINE ----------
+// ---------- 1. READ THEORY ENGINE ----------
+function renderTheory() {
+  const modules = THEORY_DATA.filter(m => state.topic === 'all' || m.topic === state.topic);
+  els.theoryList.innerHTML = '';
+
+  let reviewedCount = 0;
+  modules.forEach(mod => {
+    const isReviewed = state.reviewedIds.has(mod.id);
+    if (isReviewed) reviewedCount++;
+
+    const card = document.createElement('article');
+    card.className = `theory-card${isReviewed ? ' reviewed' : ''}${state.allCollapsed ? ' collapsed' : ''}`;
+
+    const header = document.createElement('div');
+    header.className = 'theory-header';
+
+    const left = document.createElement('div');
+    left.className = 'theory-header-left';
+    left.innerHTML = `
+      <span class="topic-tag">${TOPIC_LABELS[mod.topic]}</span>
+      <span class="theory-title">${mod.title}</span>
+    `;
+
+    const right = document.createElement('div');
+    right.className = 'theory-header-right';
+
+    const reviewBtn = document.createElement('button');
+    reviewBtn.className = `review-toggle${isReviewed ? ' done' : ''}`;
+    reviewBtn.textContent = isReviewed ? '✓ Reviewed' : 'Mark Reviewed';
+    reviewBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      if (state.reviewedIds.has(mod.id)) {
+        state.reviewedIds.delete(mod.id);
+      } else {
+        state.reviewedIds.add(mod.id);
+      }
+      saveReviewedSet(state.reviewedIds);
+      renderTheory();
+    });
+
+    const chevron = document.createElement('span');
+    chevron.className = 'chevron-icon';
+    chevron.textContent = '▾';
+
+    right.appendChild(reviewBtn);
+    right.appendChild(chevron);
+    header.appendChild(left);
+    header.appendChild(right);
+
+    header.addEventListener('click', () => {
+      card.classList.toggle('collapsed');
+    });
+
+    const body = document.createElement('div');
+    body.className = 'theory-body';
+    body.innerHTML = mod.html;
+
+    card.appendChild(header);
+    card.appendChild(body);
+    els.theoryList.appendChild(card);
+  });
+
+  const total = modules.length;
+  els.theoryProgressText.textContent = `Reviewed: ${reviewedCount} / ${total} modules`;
+  els.theoryProgressFill.style.width = `${total ? (reviewedCount / total) * 100 : 0}%`;
+  els.toggleAllTheoryBtn.textContent = state.allCollapsed ? 'Expand All' : 'Collapse All';
+}
+
+// ---------- 2. FILL IN THE BLANKS ENGINE ----------
+function startFillRound(customItems = null) {
+  let pool = customItems
+    ? [...customItems]
+    : FILL_DATA.filter(q => state.topic === 'all' || q.topic === state.topic);
+
+  pool = shuffle(pool);
+  if (!customItems && state.batchSize !== 'all') {
+    pool = pool.slice(0, Number(state.batchSize));
+  }
+
+  state.fillQueue = pool;
+  state.fillIndex = 0;
+  state.fillScore = 0;
+  state.fillWrongItems = [];
+  state.fillAnswered = false;
+
+  els.fillSummary.classList.add('hidden');
+  els.fillCard.classList.remove('hidden');
+  renderFillQuestion();
+}
+
+function renderFillQuestion() {
+  if (state.fillIndex >= state.fillQueue.length) {
+    showFillSummary();
+    return;
+  }
+
+  const item = state.fillQueue[state.fillIndex];
+  state.fillAnswered = false;
+
+  const total = state.fillQueue.length;
+  els.fillProgressText.textContent = `Question ${state.fillIndex + 1} of ${total}`;
+  els.fillTopicBadge.textContent = TOPIC_LABELS[item.topic];
+  els.fillProgressFill.style.width = `${(state.fillIndex / total) * 100}%`;
+  els.fillSubtopicLabel.textContent = `${item.subtopic} — Type the missing key term(s) and press Enter:`;
+
+  // Build sentence with inline inputs
+  const parts = item.template.split('___');
+  els.fillSentence.innerHTML = '';
+  parts.forEach((part, idx) => {
+    els.fillSentence.appendChild(document.createTextNode(part));
+    if (idx < parts.length - 1) {
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'blank-input';
+      input.autocomplete = 'off';
+      input.spellcheck = false;
+      input.placeholder = `blank ${idx + 1}`;
+      input.dataset.blankIdx = idx;
+      input.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (!state.fillAnswered) checkFillAnswer(false);
+        }
+      });
+      els.fillSentence.appendChild(input);
+    }
+  });
+
+  els.fillHintBox.classList.add('hidden');
+  els.fillHintBox.textContent = '';
+  els.fillActions.classList.remove('hidden');
+  els.fillFeedback.classList.add('hidden');
+  els.fillFeedback.classList.remove('is-correct', 'is-wrong');
+
+  const firstInput = els.fillSentence.querySelector('.blank-input');
+  if (firstInput) firstInput.focus();
+}
+
+function makeHintMask(word) {
+  return word
+    .split(' ')
+    .map(part => {
+      if (part.length <= 2) return part[0] + '_'.repeat(Math.max(0, part.length - 1));
+      return part.slice(0, 2) + '_'.repeat(part.length - 2);
+    })
+    .join(' ');
+}
+
+function showFillHint() {
+  if (state.fillAnswered) return;
+  const item = state.fillQueue[state.fillIndex];
+  const hints = item.blanks.map((accepted, i) => `Blank ${i + 1}: "${makeHintMask(accepted[0])}"`);
+  els.fillHintBox.textContent = `Hint — ${hints.join('  •  ')}`;
+  els.fillHintBox.classList.remove('hidden');
+}
+
+function checkFillAnswer(revealed = false) {
+  if (state.fillAnswered) return;
+  const item = state.fillQueue[state.fillIndex];
+  const inputs = [...els.fillSentence.querySelectorAll('.blank-input')];
+
+  if (!revealed && inputs.some(inp => inp.value.trim() === '')) {
+    inputs.find(inp => inp.value.trim() === '').focus();
+    return;
+  }
+
+  state.fillAnswered = true;
+  let allCorrect = !revealed;
+
+  inputs.forEach((inp, idx) => {
+    const userVal = normalizeAnswer(inp.value);
+    const accepted = item.blanks[idx].map(normalizeAnswer);
+    const ok = !revealed && accepted.includes(userVal);
+
+    inp.disabled = true;
+    if (ok) {
+      inp.classList.add('correct');
+    } else {
+      allCorrect = false;
+      inp.classList.add('wrong');
+      if (revealed) inp.value = item.blanks[idx][0];
+    }
+  });
+
+  state.sessionTotal++;
+  if (allCorrect) {
+    state.fillScore++;
+    state.sessionCorrect++;
+    els.fillFeedback.classList.add('is-correct');
+    els.fillFeedbackTitle.textContent = '✓ Spot on!';
+  } else {
+    state.fillWrongItems.push(item);
+    els.fillFeedback.classList.add('is-wrong');
+    const correctDisplay = item.blanks.map(b => `"${b[0]}"`).join(' / ');
+    els.fillFeedbackTitle.textContent = revealed
+      ? `Answer: ${correctDisplay}`
+      : `✗ Not quite — Expected: ${correctDisplay}`;
+  }
+
+  updateGlobalScore();
+  els.fillActions.classList.add('hidden');
+  els.fillExplanation.textContent = item.explanation;
+  els.fillNextBtn.textContent =
+    state.fillIndex === state.fillQueue.length - 1 ? 'View Results →' : 'Next Question →';
+  els.fillFeedback.classList.remove('hidden');
+}
+
+function showFillSummary() {
+  els.fillCard.classList.add('hidden');
+  els.fillSummary.classList.remove('hidden');
+  els.fillProgressFill.style.width = '100%';
+
+  const total = state.fillQueue.length;
+  const pct = total ? Math.round((state.fillScore / total) * 100) : 0;
+  els.fillFinalScore.textContent = `${state.fillScore} / ${total} (${pct}%)`;
+  els.fillSummaryMsg.textContent = getSummaryMessage(pct);
+  els.fillRetryWrongBtn.classList.toggle('hidden', state.fillWrongItems.length === 0);
+}
+
+// ---------- 3. TRUE / FALSE ENGINE ----------
 function startTFRound(customItems = null) {
   let pool = customItems
     ? [...customItems]
@@ -207,7 +470,7 @@ function showTFSummary() {
   els.tfRetryWrongBtn.classList.toggle('hidden', state.tfWrongItems.length === 0);
 }
 
-// ---------- MATCHING ENGINE ----------
+// ---------- 4. MATCHING ENGINE ----------
 function initMatching() {
   const filtered = MATCH_DATA.filter(p => state.topic === 'all' || p.topic === state.topic);
   state.matchPool = shuffle(filtered);
@@ -326,137 +589,36 @@ function updateMatchProgress() {
   els.matchProgressFill.style.width = `${total ? (matched / total) * 100 : 0}%`;
 }
 
-// ---------- MULTIPLE CHOICE ENGINE ----------
-function startMCQRound(customItems = null) {
-  let pool = customItems
-    ? [...customItems]
-    : MCQ_DATA.filter(q => state.topic === 'all' || q.topic === state.topic);
-
-  pool = shuffle(pool);
-  if (!customItems && state.batchSize !== 'all') {
-    pool = pool.slice(0, Number(state.batchSize));
-  }
-
-  state.mcqQueue = pool;
-  state.mcqIndex = 0;
-  state.mcqScore = 0;
-  state.mcqWrongItems = [];
-  state.mcqAnswered = false;
-
-  els.mcqSummary.classList.add('hidden');
-  els.mcqCard.classList.remove('hidden');
-  renderMCQQuestion();
-}
-
-function renderMCQQuestion() {
-  if (state.mcqIndex >= state.mcqQueue.length) {
-    showMCQSummary();
-    return;
-  }
-
-  const item = state.mcqQueue[state.mcqIndex];
-  state.mcqAnswered = false;
-
-  const total = state.mcqQueue.length;
-  els.mcqProgressText.textContent = `Question ${state.mcqIndex + 1} of ${total}`;
-  els.mcqTopicBadge.textContent = TOPIC_LABELS[item.topic];
-  els.mcqProgressFill.style.width = `${(state.mcqIndex / total) * 100}%`;
-  els.mcqCategoryLabel.textContent = `${item.category} — Choose the best answer:`;
-  els.mcqQuestion.textContent = item.question;
-
-  const indexedOptions = item.options.map((text, idx) => ({
-    text,
-    isCorrect: idx === item.answer
-  }));
-  const shuffledOpts = shuffle(indexedOptions);
-  const letters = ['A', 'B', 'C', 'D'];
-
-  els.mcqOptions.innerHTML = '';
-  shuffledOpts.forEach((opt, i) => {
-    const btn = document.createElement('button');
-    btn.className = 'mcq-option';
-    btn.dataset.correct = opt.isCorrect ? 'true' : 'false';
-    btn.innerHTML = `<span class="mcq-key">${letters[i]}.</span><span>${opt.text}</span>`;
-    btn.addEventListener('click', () => handleMCQAnswer(btn, opt.isCorrect, item));
-    els.mcqOptions.appendChild(btn);
-  });
-
-  els.mcqFeedback.classList.add('hidden');
-  els.mcqFeedback.classList.remove('is-correct', 'is-wrong');
-}
-
-function handleMCQAnswer(clickedBtn, isCorrect, item) {
-  if (state.mcqAnswered) return;
-  state.mcqAnswered = true;
-
-  state.sessionTotal++;
-  if (isCorrect) {
-    state.mcqScore++;
-    state.sessionCorrect++;
-  } else {
-    state.mcqWrongItems.push(item);
-  }
-  updateGlobalScore();
-
-  const allBtns = els.mcqOptions.querySelectorAll('.mcq-option');
-  allBtns.forEach(btn => {
-    btn.disabled = true;
-    if (btn.dataset.correct === 'true') {
-      btn.classList.add('correct');
-    }
-  });
-
-  if (isCorrect) {
-    els.mcqFeedback.classList.add('is-correct');
-    els.mcqFeedbackTitle.textContent = '✓ Correct!';
-  } else {
-    clickedBtn.classList.add('wrong');
-    els.mcqFeedback.classList.add('is-wrong');
-    els.mcqFeedbackTitle.textContent = '✗ Incorrect';
-  }
-
-  els.mcqExplanation.textContent = item.explanation;
-  els.mcqNextBtn.textContent =
-    state.mcqIndex === state.mcqQueue.length - 1 ? 'View Results →' : 'Next Question →';
-  els.mcqFeedback.classList.remove('hidden');
-}
-
-function showMCQSummary() {
-  els.mcqCard.classList.add('hidden');
-  els.mcqSummary.classList.remove('hidden');
-  els.mcqProgressFill.style.width = '100%';
-
-  const total = state.mcqQueue.length;
-  const pct = total ? Math.round((state.mcqScore / total) * 100) : 0;
-  els.mcqFinalScore.textContent = `${state.mcqScore} / ${total} (${pct}%)`;
-  els.mcqSummaryMsg.textContent = getSummaryMessage(pct);
-  els.mcqRetryWrongBtn.classList.toggle('hidden', state.mcqWrongItems.length === 0);
-}
-
 // ---------- MODE SWITCHING & EVENTS ----------
+function setMode(newMode) {
+  state.mode = newMode;
+  els.modeBtns.forEach(b => {
+    const active = b.dataset.mode === newMode;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+
+  els.theorySection.classList.toggle('hidden', newMode !== 'theory');
+  els.fillSection.classList.toggle('hidden', newMode !== 'fill');
+  els.tfSection.classList.toggle('hidden', newMode !== 'tf');
+  els.matchSection.classList.toggle('hidden', newMode !== 'match');
+
+  els.theoryControls.classList.toggle('hidden', newMode !== 'theory');
+  els.practiceControls.classList.toggle('hidden', newMode === 'theory');
+  els.batchSelect.classList.toggle('hidden', newMode === 'match');
+
+  launchCurrentMode();
+}
+
 function launchCurrentMode() {
-  if (state.mode === 'tf') startTFRound();
-  else if (state.mode === 'match') initMatching();
-  else startMCQRound();
+  if (state.mode === 'theory') renderTheory();
+  else if (state.mode === 'fill') startFillRound();
+  else if (state.mode === 'tf') startTFRound();
+  else initMatching();
 }
 
 els.modeBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    els.modeBtns.forEach(b => {
-      b.classList.remove('active');
-      b.setAttribute('aria-selected', 'false');
-    });
-    btn.classList.add('active');
-    btn.setAttribute('aria-selected', 'true');
-    state.mode = btn.dataset.mode;
-
-    els.tfSection.classList.toggle('hidden', state.mode !== 'tf');
-    els.matchSection.classList.toggle('hidden', state.mode !== 'match');
-    els.mcqSection.classList.toggle('hidden', state.mode !== 'mcq');
-    els.batchSelect.classList.toggle('hidden', state.mode === 'match');
-
-    launchCurrentMode();
-  });
+  btn.addEventListener('click', () => setMode(btn.dataset.mode));
 });
 
 els.topicPills.forEach(pill => {
@@ -470,10 +632,28 @@ els.topicPills.forEach(pill => {
 
 els.batchSelect.addEventListener('change', e => {
   state.batchSize = e.target.value;
-  if (state.mode !== 'match') launchCurrentMode();
+  if (state.mode === 'fill' || state.mode === 'tf') launchCurrentMode();
 });
 
 els.restartBtn.addEventListener('click', launchCurrentMode);
+
+els.toggleAllTheoryBtn.addEventListener('click', () => {
+  state.allCollapsed = !state.allCollapsed;
+  renderTheory();
+});
+
+els.goToFillBtn.addEventListener('click', () => setMode('fill'));
+
+// Fill buttons
+els.fillCheckBtn.addEventListener('click', () => checkFillAnswer(false));
+els.fillHintBtn.addEventListener('click', showFillHint);
+els.fillRevealBtn.addEventListener('click', () => checkFillAnswer(true));
+els.fillNextBtn.addEventListener('click', () => {
+  state.fillIndex++;
+  renderFillQuestion();
+});
+els.fillRetryWrongBtn.addEventListener('click', () => startFillRound(state.fillWrongItems));
+els.fillNewRoundBtn.addEventListener('click', () => startFillRound());
 
 // TF buttons
 els.btnTrue.addEventListener('click', () => handleTFAnswer(true));
@@ -491,14 +671,6 @@ els.matchNextRoundBtn.addEventListener('click', () => {
   loadMatchRound();
 });
 
-// MCQ buttons
-els.mcqNextBtn.addEventListener('click', () => {
-  state.mcqIndex++;
-  renderMCQQuestion();
-});
-els.mcqRetryWrongBtn.addEventListener('click', () => startMCQRound(state.mcqWrongItems));
-els.mcqNewRoundBtn.addEventListener('click', () => startMCQRound());
-
 // Keyboard shortcuts
 document.addEventListener('keydown', e => {
   if (state.mode === 'tf' && els.tfSummary.classList.contains('hidden')) {
@@ -510,14 +682,14 @@ document.addEventListener('keydown', e => {
       state.tfIndex++;
       renderTFQuestion();
     }
-  } else if (state.mode === 'mcq' && els.mcqSummary.classList.contains('hidden')) {
-    if (state.mcqAnswered && (e.key === 'Enter' || e.key === ' ')) {
+  } else if (state.mode === 'fill' && els.fillSummary.classList.contains('hidden')) {
+    if (state.fillAnswered && e.key === 'Enter') {
       e.preventDefault();
-      state.mcqIndex++;
-      renderMCQQuestion();
+      state.fillIndex++;
+      renderFillQuestion();
     }
   }
 });
 
-// Init
-startTFRound();
+// Init on Step 1: Read Theory
+setMode('theory');

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Linguistics 1 — Theory Review Hub</title>
+  <title>Linguistics 1 — Theory &amp; Practice Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -15,8 +15,8 @@
       <div class="brand">
         <span class="brand-badge">LING 1</span>
         <div>
-          <h1>Linguistics 1 Theory Review</h1>
-          <p class="subtitle">Phonetics &amp; Phonology • Morphology • Word Classes &amp; Categories • Syntax</p>
+          <h1>Linguistics 1 Study Hub</h1>
+          <p class="subtitle">Read Theory → Fill in the Blanks → True / False → Match</p>
         </div>
       </div>
       <div class="stats-pill" id="global-stats">
@@ -29,14 +29,17 @@
     <!-- Mode & Topic Controls -->
     <section class="controls-card">
       <div class="mode-tabs" role="tablist">
-        <button class="mode-btn active" data-mode="tf" role="tab" aria-selected="true">
-          True – False
+        <button class="mode-btn active" data-mode="theory" role="tab" aria-selected="true">
+          <span class="step-num">1</span> Read Theory
+        </button>
+        <button class="mode-btn" data-mode="fill" role="tab" aria-selected="false">
+          <span class="step-num">2</span> Fill in the Blanks
+        </button>
+        <button class="mode-btn" data-mode="tf" role="tab" aria-selected="false">
+          <span class="step-num">3</span> True / False
         </button>
         <button class="mode-btn" data-mode="match" role="tab" aria-selected="false">
-          Match Term &amp; Definition
-        </button>
-        <button class="mode-btn" data-mode="mcq" role="tab" aria-selected="false">
-          Multiple Choice (Applied)
+          <span class="step-num">4</span> Match
         </button>
       </div>
 
@@ -49,7 +52,7 @@
           <button class="pill" data-topic="syntax">Syntax (Phrases &amp; Clauses)</button>
         </div>
 
-        <div class="action-controls">
+        <div class="action-controls" id="practice-controls">
           <select id="batch-select" class="select-input" title="Number of questions">
             <option value="10">10 questions / round</option>
             <option value="20" selected>20 questions / round</option>
@@ -57,11 +60,72 @@
           </select>
           <button id="restart-btn" class="btn-outline">Shuffle &amp; Restart</button>
         </div>
+
+        <div class="action-controls hidden" id="theory-controls">
+          <button id="toggle-all-theory-btn" class="btn-outline">Collapse All</button>
+          <button id="go-to-fill-btn" class="btn-primary">Practice Fill-in-Blanks →</button>
+        </div>
       </div>
     </section>
 
-    <!-- TRUE / FALSE SECTION -->
-    <section id="tf-section" class="workspace">
+    <!-- 1. READ THEORY SECTION -->
+    <section id="theory-section" class="workspace">
+      <div class="theory-progress-bar">
+        <div class="progress-meta">
+          <span id="theory-progress-text">Reviewed: 0 / 0 modules</span>
+          <span class="theory-tip">Highlighted <span class="kw-sample">keywords</span> are tested in Fill in the Blanks</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="theory-progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+      <div class="theory-list" id="theory-list"></div>
+    </section>
+
+    <!-- 2. FILL IN THE BLANKS SECTION -->
+    <section id="fill-section" class="workspace hidden">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="fill-progress-text">Question 1 of 20</span>
+          <span id="fill-topic-badge" class="topic-tag">Phonetics &amp; Phonology</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="fill-progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="quiz-card" id="fill-card">
+        <p class="prompt-label" id="fill-subtopic-label">Fill in the missing key term(s):</p>
+        <div class="fill-sentence" id="fill-sentence"></div>
+
+        <div class="fill-hint-box hidden" id="fill-hint-box"></div>
+
+        <div class="fill-actions" id="fill-actions">
+          <button class="btn-primary" id="fill-check-btn">Check Answer</button>
+          <button class="btn-outline" id="fill-hint-btn">Show Hint</button>
+          <button class="btn-ghost" id="fill-reveal-btn">Reveal Answer</button>
+        </div>
+
+        <div class="feedback-box hidden" id="fill-feedback">
+          <div class="feedback-header" id="fill-feedback-title"></div>
+          <p class="feedback-text" id="fill-explanation"></p>
+          <button class="btn-primary" id="fill-next-btn">Next Question →</button>
+        </div>
+      </div>
+
+      <div class="summary-card hidden" id="fill-summary">
+        <h2>Round Complete!</h2>
+        <div class="summary-score" id="fill-final-score">0 / 0</div>
+        <p class="summary-msg" id="fill-summary-msg"></p>
+        <div class="summary-actions">
+          <button class="btn-primary" id="fill-retry-wrong-btn">Review Mistakes Only</button>
+          <button class="btn-outline" id="fill-new-round-btn">Start New Round</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TRUE / FALSE SECTION -->
+    <section id="tf-section" class="workspace hidden">
       <div class="progress-wrap">
         <div class="progress-meta">
           <span id="tf-progress-text">Question 1 of 20</span>
@@ -73,7 +137,7 @@
       </div>
 
       <div class="quiz-card" id="tf-card">
-        <p class="prompt-label">Indicate whether the following statement is True or False:</p>
+        <p class="prompt-label">Indicate whether the following statement is True or False (Shortcuts: T / F / Enter):</p>
         <h2 class="statement-text" id="tf-statement">Loading statement...</h2>
 
         <div class="tf-buttons">
@@ -99,7 +163,7 @@
       </div>
     </section>
 
-    <!-- MATCHING SECTION -->
+    <!-- 4. MATCHING SECTION -->
     <section id="match-section" class="workspace hidden">
       <div class="progress-wrap">
         <div class="progress-meta">
@@ -132,46 +196,10 @@
         </div>
       </div>
     </section>
-
-    <!-- MULTIPLE CHOICE (APPLIED) SECTION -->
-    <section id="mcq-section" class="workspace hidden">
-      <div class="progress-wrap">
-        <div class="progress-meta">
-          <span id="mcq-progress-text">Question 1 of 20</span>
-          <span id="mcq-topic-badge" class="topic-tag">Morphology</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="mcq-progress-fill" style="width: 0%"></div>
-        </div>
-      </div>
-
-      <div class="quiz-card" id="mcq-card">
-        <p class="prompt-label" id="mcq-category-label">Choose the best answer:</p>
-        <h2 class="statement-text" id="mcq-question">Loading question...</h2>
-
-        <div class="mcq-options" id="mcq-options"></div>
-
-        <div class="feedback-box hidden" id="mcq-feedback">
-          <div class="feedback-header" id="mcq-feedback-title"></div>
-          <p class="feedback-text" id="mcq-explanation"></p>
-          <button class="btn-primary" id="mcq-next-btn">Next Question →</button>
-        </div>
-      </div>
-
-      <div class="summary-card hidden" id="mcq-summary">
-        <h2>Round Complete!</h2>
-        <div class="summary-score" id="mcq-final-score">0 / 0</div>
-        <p class="summary-msg" id="mcq-summary-msg"></p>
-        <div class="summary-actions">
-          <button class="btn-primary" id="mcq-retry-wrong-btn">Review Mistakes Only</button>
-          <button class="btn-outline" id="mcq-new-round-btn">Start New Round</button>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="footer">
-    <p>Introduction to Linguistics 1 • ULIS – VNU Revision Hub</p>
+    <p>Introduction to Linguistics 1 • ULIS – VNU Study &amp; Practice Hub</p>
   </footer>
 
   <script src="data.js"></script>
