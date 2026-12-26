@@ -66,6 +66,12 @@ const THEORY_DATA = [
     "topic": "syntax",
     "title": "Week 12: Types of Clauses & Sentence Structure",
     "html": "\n        <h4>1. Four Classifications of Clauses</h4>\n        <ul>\n          <li><strong>By Clause Pattern:</strong> SV, SVC, SVA, SVO, SVOO, SVOC, SVOA.</li>\n          <li><strong>By Verb Phrase:</strong>\n            <ul>\n              <li><span class=\"kw\">Finite</span>: VP shows tense, person &amp; number concord, and mood.</li>\n              <li><span class=\"kw\">Non-finite</span> (4 subtypes): <code>to-infinitive</code>, <code>bare infinitive</code>, <code>-ing participle</code>, <code>-ed participle</code>.</li>\n              <li><span class=\"kw\">Verbless</span> (2 origins): <span class=\"kw\">ellipsis of 'be'</span> (<em>Whether right or wrong...</em>) or <span class=\"kw\">reduction of non-finite clauses</span> (<em>Too nervous to reply...</em>).</li>\n            </ul>\n          </li>\n          <li><strong>By Connection:</strong> Independent vs. Dependent (Subordinate — functions as S, Od, Cs, Co, A, Complement of NP, Complement of Adj, or Post-modifier of NP).</li>\n          <li><strong>By Function:</strong> <span class=\"kw\">Nominal</span>, <span class=\"kw\">Adverbial</span>, <span class=\"kw\">Adjectival (Relative)</span>.</li>\n        </ul>\n        <div class=\"theory-note\">\n          <strong>Key Exam Trap — Complement of NP vs. Adjectival Clause:</strong> If <code>that</code> CANNOT be replaced by <code>which</code> and the inner clause is complete (<em>The fact that he lied</em>) → <strong>Complement of NP</strong>. If <code>that</code> CAN be replaced by <code>which</code> (<em>The rumor that/which he spread</em>) → <strong>Post-modifier of NP (Adjectival)</strong>.\n        </div>\n        "
+  },
+  {
+    "id": "s3",
+    "topic": "syntax",
+    "title": "Week 13: Types of Sentences (By Clauses & By Communicative Functions)",
+    "html": "\n    <h4>1. Types of Sentences in Terms of Clauses (4 Types)</h4>\n    <table class=\"theory-table\">\n      <thead><tr><th>Sentence Type</th><th>Structure</th><th>Slide Example</th></tr></thead>\n      <tbody>\n        <tr><td><span class=\"kw\">Simple Sentence</span></td><td>1 independent clause (subject + verb, complete thought).</td><td><em>All these books are mine.</em></td></tr>\n        <tr><td><span class=\"kw\">Compound Sentence</span></td><td>At least <strong>2 independent clauses</strong> joined by a <span class=\"kw\">coordinator</span> (<em>for, and, nor, but, or, yet, so</em> — FANBOYS).</td><td><em>He was watching TV, and she was cooking.</em></td></tr>\n        <tr><td><span class=\"kw\">Complex Sentence</span></td><td>1 independent clause + <strong>one or more dependent clauses</strong>.</td><td><em>He didn't want to talk to whoever he met in the London workshop.</em></td></tr>\n        <tr><td><span class=\"kw\">Compound-Complex Sentence</span></td><td>At least <strong>2 independent clauses</strong> + <strong>one or more dependent clauses</strong>.</td><td><em>When I arrived home, my wife was still watching TV, but the children had gone to bed.</em></td></tr>\n      </tbody>\n    </table>\n    <h4>2. Types of Sentences in Terms of Communicative Functions (4 Types)</h4>\n    <ul>\n      <li><span class=\"kw\">Statements</span>: sentences in which the <span class=\"kw\">subject is always present</span> and generally precedes the verb.</li>\n      <li><span class=\"kw\">Questions</span> (3 subtypes): <span class=\"kw\">Yes–No Questions</span>, <span class=\"kw\">Wh-Questions</span>, and <span class=\"kw\">Alternative Questions</span>.</li>\n      <li><span class=\"kw\">Commands</span>: make use of the <span class=\"kw\">imperative mood</span> in the main, or sometimes questions with an <span class=\"kw\">initial modal</span> (especially for invitations or requests).</li>\n      <li><span class=\"kw\">Exclamations</span> (2 subtypes): <span class=\"kw\">Full exclamation</span> and <span class=\"kw\">Short exclamation</span>.</li>\n    </ul>\n    "
   }
 ];
 
@@ -973,6 +979,55 @@ const FILL_DATA = [
       ]
     ],
     "explanation": "If 'that' cannot be replaced by 'which' and the inner clause is complete, it is a Complement of NP (Appositive)."
+  },
+  {
+    "topic": "syntax",
+    "subtopic": "Types of Sentences (Clauses)",
+    "template": "A ___ sentence contains at least two independent clauses joined by a coordinator (FANBOYS: for, and, nor, but, or, yet, so).",
+    "blanks": [
+      [
+        "compound"
+      ]
+    ],
+    "explanation": "Compound = 2+ independent clauses joined by a coordinating conjunction."
+  },
+  {
+    "topic": "syntax",
+    "subtopic": "Types of Sentences (Clauses)",
+    "template": "A ___ sentence is made up of at least two independent clauses and one or more dependent clauses.",
+    "blanks": [
+      [
+        "compound-complex",
+        "compound complex"
+      ]
+    ],
+    "explanation": "E.g., 'When I arrived home, my wife was still watching TV, but the children had gone to bed.'"
+  },
+  {
+    "topic": "syntax",
+    "subtopic": "Communicative Functions",
+    "template": "In terms of communicative functions, questions are divided into three subtypes: Yes-No questions, Wh-questions, and ___ questions.",
+    "blanks": [
+      [
+        "alternative"
+      ]
+    ],
+    "explanation": "The 3 question subtypes in Week 13 are Yes-No, Wh-, and Alternative questions."
+  },
+  {
+    "topic": "syntax",
+    "subtopic": "Communicative Functions",
+    "template": "Commands make use of the ___ mood in the main, or sometimes questions with an initial ___ (particularly for invitations or requests).",
+    "blanks": [
+      [
+        "imperative"
+      ],
+      [
+        "modal",
+        "modal verb"
+      ]
+    ],
+    "explanation": "Commands typically use the imperative mood or polite modal-initial questions."
   }
 ];
 
@@ -1594,6 +1649,42 @@ const TF_DATA = [
     "statement": "In 'The fact that he lied shocked us', the clause 'that he lied' functions as an Adjectival (Relative) clause.",
     "answer": false,
     "explanation": "False. It is a Complement of NP (Appositive nominal clause) because 'he lied' is complete and 'that' cannot be replaced by 'which'."
+  },
+  {
+    "topic": "syntax",
+    "statement": "A simple sentence is also called an independent clause; it contains a subject and a verb and expresses a complete thought.",
+    "answer": true,
+    "explanation": "True. E.g., 'All these books are mine.'"
+  },
+  {
+    "topic": "syntax",
+    "statement": "A compound sentence contains one independent clause and at least one dependent clause.",
+    "answer": false,
+    "explanation": "False. That is a COMPLEX sentence. A compound sentence contains at least TWO independent clauses joined by a coordinator (for, and, nor, but, or, yet, so)."
+  },
+  {
+    "topic": "syntax",
+    "statement": "In terms of communicative functions, sentences are classified into four types: Statements, Questions, Commands, and Exclamations.",
+    "answer": true,
+    "explanation": "True. Week 13 classifies sentences both by clauses (Simple, Compound, Complex, Compound-Complex) and by communicative functions (Statements, Questions, Commands, Exclamations)."
+  },
+  {
+    "topic": "syntax",
+    "statement": "In Statements, the subject is always present and generally precedes the verb.",
+    "answer": true,
+    "explanation": "True. Unlike commands (which are typically subjectless imperatives), statements always have an overt subject generally preceding the verb."
+  },
+  {
+    "topic": "syntax",
+    "statement": "Commands can only be expressed using the imperative mood and never by questions with an initial modal.",
+    "answer": false,
+    "explanation": "False. Commands use the imperative mood in the main, OR sometimes questions with an initial modal—particularly with invitations or requests."
+  },
+  {
+    "topic": "syntax",
+    "statement": "Exclamations are divided into two subtypes: Full exclamation and Short exclamation.",
+    "answer": true,
+    "explanation": "True. Week 13 divides Exclamations into Full exclamation and Short exclamation."
   }
 ];
 
@@ -2047,5 +2138,35 @@ const MATCH_DATA = [
     "topic": "syntax",
     "term": "Adjectival (Relative) Clause",
     "def": "A dependent clause functioning as a post-modifier of a noun phrase."
+  },
+  {
+    "topic": "syntax",
+    "term": "Simple Sentence",
+    "def": "An independent clause containing a subject and a verb that expresses a complete thought."
+  },
+  {
+    "topic": "syntax",
+    "term": "Compound Sentence",
+    "def": "At least two independent clauses joined by a coordinator (for, and, nor, but, or, yet, so)."
+  },
+  {
+    "topic": "syntax",
+    "term": "Complex Sentence",
+    "def": "One independent clause combined with one or more dependent clauses."
+  },
+  {
+    "topic": "syntax",
+    "term": "Compound-Complex Sentence",
+    "def": "At least two independent clauses combined with one or more dependent clauses."
+  },
+  {
+    "topic": "syntax",
+    "term": "Statement (Communicative)",
+    "def": "A sentence in which the subject is always present and generally precedes the verb."
+  },
+  {
+    "topic": "syntax",
+    "term": "Command (Communicative)",
+    "def": "A sentence using the imperative mood, or sometimes a question with an initial modal for requests."
   }
 ];

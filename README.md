@@ -1,10 +1,10 @@
-# Linguistics 1 — Study & Practice Hub (v4)
+# Linguistics 1 — Study & Practice Hub (v5)
 
-Bố cục **Sidebar bên trái dạng cây (accordion)** gọn gàng, tối ưu cho việc tự học và luyện thi **Introduction to Linguistics 1** (ULIS – VNU):
-- **1. Read Theory** → thả xuống chọn *All Modules* hoặc từng chuyên đề (*Phonetics & Phonology, Morphology, Word Classes & Categories, Syntax*).
-- **2. Fill in the Blanks** (64 câu) → thả xuống chọn **✦ Practice All (Mixed)** hoặc luyện riêng từng phần.
-- **3. True / False** (103 câu) → thả xuống chọn **✦ Practice All (Mixed)** hoặc luyện riêng từng phần.
-- **4. Match** (90 cặp) → thả xuống chọn **✦ Practice All (Mixed)** hoặc luyện riêng từng phần.
+Trọn bộ lý thuyết & luyện tập **Introduction to Linguistics 1** (ULIS – VNU, đầy đủ **Tuần 1 → Tuần 13** + 3 file note Ling 1):
+- **1. Read Theory** (11 mô-đun: đã bổ sung **Week 13 — Types of Sentences**).
+- **2. Fill in the Blanks** (68 câu) → có **✦ Practice All (Mixed)** hoặc chọn từng chuyên đề.
+- **3. True / False** (109 câu) → có **✦ Practice All (Mixed)** hoặc chọn từng chuyên đề.
+- **4. Match** (96 cặp) → có **✦ Practice All (Mixed)** hoặc chọn từng chuyên đề.
 
 ## Cách cập nhật lên GitHub Pages
 1. Giải nén file `.zip`.
