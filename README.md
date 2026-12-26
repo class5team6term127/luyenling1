@@ -1,10 +1,10 @@
-# Linguistics 1 — Study & Practice Hub (v3)
+# Linguistics 1 — Study & Practice Hub (v4)
 
-Web tự học và ôn thi **Introduction to Linguistics 1** (ULIS – VNU) theo đúng lộ trình 4 bước:
-1. **Read Theory** (10 mô-đun lý thuyết tóm gọn theo tuần, có tô sáng từ khóa quan trọng & tích chọn "Mark Reviewed" lưu trên trình duyệt).
-2. **Fill in the Blanks** (64 câu điền từ khóa lý thuyết quan trọng — có gợi ý Hint, chấm linh hoạt nhiều đáp án đồng nghĩa, và chế độ ôn lại câu sai).
-3. **True / False** (103 câu có giải thích chi tiết + phím tắt T/F/Enter + ôn lại câu sai).
-4. **Match** (90 cặp thuật ngữ – định nghĩa chia lượt 6 cặp, tự xáo trộn hai cột).
+Bố cục **Sidebar bên trái dạng cây (accordion)** gọn gàng, tối ưu cho việc tự học và luyện thi **Introduction to Linguistics 1** (ULIS – VNU):
+- **1. Read Theory** → thả xuống chọn *All Modules* hoặc từng chuyên đề (*Phonetics & Phonology, Morphology, Word Classes & Categories, Syntax*).
+- **2. Fill in the Blanks** (64 câu) → thả xuống chọn **✦ Practice All (Mixed)** hoặc luyện riêng từng phần.
+- **3. True / False** (103 câu) → thả xuống chọn **✦ Practice All (Mixed)** hoặc luyện riêng từng phần.
+- **4. Match** (90 cặp) → thả xuống chọn **✦ Practice All (Mixed)** hoặc luyện riêng từng phần.
 
 ## Cách cập nhật lên GitHub Pages
 1. Giải nén file `.zip`.

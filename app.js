@@ -1,9 +1,16 @@
 // =========================================
-// Linguistics 1 Study Hub — App Logic (v3)
-// 1. Read Theory | 2. Fill in the Blanks | 3. True/False | 4. Match
+// Linguistics 1 Study Hub — App Logic (v4)
+// Left Sidebar Accordion Navigation
 // =========================================
 
 const STORAGE_KEY = 'ling1_reviewed_modules_v3';
+
+const MODE_LABELS = {
+  theory: '1. Read Theory',
+  fill: '2. Fill in the Blanks',
+  tf: '3. True / False',
+  match: '4. Match'
+};
 
 function loadReviewedSet() {
   try {
@@ -58,8 +65,15 @@ const state = {
 // DOM Elements
 const els = {
   sessionScore: document.getElementById('session-score'),
-  modeBtns: document.querySelectorAll('.mode-btn'),
-  topicPills: document.querySelectorAll('.pill'),
+  mobileMenuBtn: document.getElementById('mobile-menu-btn'),
+  sidebar: document.getElementById('sidebar'),
+  sidebarBackdrop: document.getElementById('sidebar-backdrop'),
+  navGroups: document.querySelectorAll('.nav-group'),
+  navGroupBtns: document.querySelectorAll('.nav-group-btn'),
+  navSubitems: document.querySelectorAll('.nav-subitem'),
+
+  crumbMode: document.getElementById('crumb-mode'),
+  crumbTopic: document.getElementById('crumb-topic'),
   practiceControls: document.getElementById('practice-controls'),
   theoryControls: document.getElementById('theory-controls'),
   batchSelect: document.getElementById('batch-select'),
@@ -152,6 +166,79 @@ function getSummaryMessage(pct) {
   if (pct >= 90) return 'Exam-ready mastery! Your theory foundation is rock solid.';
   if (pct >= 70) return 'Solid progress! Review the few missed items to lock in 100%.';
   return 'Good warm-up! Hit "Review Mistakes Only" to drill the tricky ones.';
+}
+
+function populateSidebarCounts() {
+  const datasets = {
+    theory: THEORY_DATA,
+    fill: FILL_DATA,
+    tf: TF_DATA,
+    match: MATCH_DATA
+  };
+  const topics = ['all', 'phonetics', 'morphology', 'categories', 'syntax'];
+  Object.entries(datasets).forEach(([mode, arr]) => {
+    topics.forEach(topic => {
+      const el = document.querySelector(`[data-count="${mode}-${topic}"]`);
+      if (!el) return;
+      const count = topic === 'all' ? arr.length : arr.filter(x => x.topic === topic).length;
+      el.textContent = count;
+    });
+  });
+}
+
+function closeMobileSidebar() {
+  els.sidebar.classList.remove('mobile-open');
+  els.sidebarBackdrop.classList.add('hidden');
+}
+
+// ---------- NAVIGATION STATE ----------
+function selectRoute(mode, topic) {
+  state.mode = mode;
+  state.topic = topic;
+
+  // Update sidebar group states
+  els.navGroups.forEach(group => {
+    const isTarget = group.dataset.mode === mode;
+    group.classList.toggle('active-group', isTarget);
+    if (isTarget) {
+      group.classList.add('open');
+      group.querySelector('.nav-group-btn').setAttribute('aria-expanded', 'true');
+    }
+  });
+
+  // Update active subitem
+  els.navSubitems.forEach(item => {
+    const active = item.dataset.mode === mode && item.dataset.topic === topic;
+    item.classList.toggle('active', active);
+  });
+
+  // Update breadcrumb
+  els.crumbMode.textContent = MODE_LABELS[mode];
+  if (topic === 'all') {
+    els.crumbTopic.textContent = mode === 'theory' ? 'All Modules' : 'Practice All (Mixed)';
+  } else {
+    els.crumbTopic.textContent = TOPIC_LABELS[topic];
+  }
+
+  // Show/hide sections & toolbars
+  els.theorySection.classList.toggle('hidden', mode !== 'theory');
+  els.fillSection.classList.toggle('hidden', mode !== 'fill');
+  els.tfSection.classList.toggle('hidden', mode !== 'tf');
+  els.matchSection.classList.toggle('hidden', mode !== 'match');
+
+  els.theoryControls.classList.toggle('hidden', mode !== 'theory');
+  els.practiceControls.classList.toggle('hidden', mode === 'theory');
+  els.batchSelect.classList.toggle('hidden', mode === 'match');
+
+  closeMobileSidebar();
+  launchCurrentMode();
+}
+
+function launchCurrentMode() {
+  if (state.mode === 'theory') renderTheory();
+  else if (state.mode === 'fill') startFillRound();
+  else if (state.mode === 'tf') startTFRound();
+  else initMatching();
 }
 
 // ---------- 1. READ THEORY ENGINE ----------
@@ -259,7 +346,6 @@ function renderFillQuestion() {
   els.fillProgressFill.style.width = `${(state.fillIndex / total) * 100}%`;
   els.fillSubtopicLabel.textContent = `${item.subtopic} — Type the missing key term(s) and press Enter:`;
 
-  // Build sentence with inline inputs
   const parts = item.template.split('___');
   els.fillSentence.innerHTML = '';
   parts.forEach((part, idx) => {
@@ -584,51 +670,34 @@ function checkMatchAttempt() {
 function updateMatchProgress() {
   const total = state.matchCurrentPairs.length;
   const matched = state.matchedIds.size;
-  els.matchRoundText.textContent = `Round ${state.matchRound} • ${TOPIC_LABELS[state.topic]}`;
+  const topicLabel = state.topic === 'all' ? 'Practice All (Mixed)' : TOPIC_LABELS[state.topic];
+  els.matchRoundText.textContent = `Round ${state.matchRound} • ${topicLabel}`;
   els.matchStatusText.textContent = `Matched: ${matched} / ${total} • Mistakes: ${state.matchMistakes}`;
   els.matchProgressFill.style.width = `${total ? (matched / total) * 100 : 0}%`;
 }
 
-// ---------- MODE SWITCHING & EVENTS ----------
-function setMode(newMode) {
-  state.mode = newMode;
-  els.modeBtns.forEach(b => {
-    const active = b.dataset.mode === newMode;
-    b.classList.toggle('active', active);
-    b.setAttribute('aria-selected', active ? 'true' : 'false');
-  });
-
-  els.theorySection.classList.toggle('hidden', newMode !== 'theory');
-  els.fillSection.classList.toggle('hidden', newMode !== 'fill');
-  els.tfSection.classList.toggle('hidden', newMode !== 'tf');
-  els.matchSection.classList.toggle('hidden', newMode !== 'match');
-
-  els.theoryControls.classList.toggle('hidden', newMode !== 'theory');
-  els.practiceControls.classList.toggle('hidden', newMode === 'theory');
-  els.batchSelect.classList.toggle('hidden', newMode === 'match');
-
-  launchCurrentMode();
-}
-
-function launchCurrentMode() {
-  if (state.mode === 'theory') renderTheory();
-  else if (state.mode === 'fill') startFillRound();
-  else if (state.mode === 'tf') startTFRound();
-  else initMatching();
-}
-
-els.modeBtns.forEach(btn => {
-  btn.addEventListener('click', () => setMode(btn.dataset.mode));
-});
-
-els.topicPills.forEach(pill => {
-  pill.addEventListener('click', () => {
-    els.topicPills.forEach(p => p.classList.remove('active'));
-    pill.classList.add('active');
-    state.topic = pill.dataset.topic;
-    launchCurrentMode();
+// ---------- SIDEBAR & TOOLBAR EVENTS ----------
+els.navGroupBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const group = btn.closest('.nav-group');
+    const isOpen = group.classList.contains('open');
+    group.classList.toggle('open', !isOpen);
+    btn.setAttribute('aria-expanded', String(!isOpen));
   });
 });
+
+els.navSubitems.forEach(item => {
+  item.addEventListener('click', () => {
+    selectRoute(item.dataset.mode, item.dataset.topic);
+  });
+});
+
+els.mobileMenuBtn.addEventListener('click', () => {
+  els.sidebar.classList.toggle('mobile-open');
+  els.sidebarBackdrop.classList.toggle('hidden');
+});
+
+els.sidebarBackdrop.addEventListener('click', closeMobileSidebar);
 
 els.batchSelect.addEventListener('change', e => {
   state.batchSize = e.target.value;
@@ -642,7 +711,7 @@ els.toggleAllTheoryBtn.addEventListener('click', () => {
   renderTheory();
 });
 
-els.goToFillBtn.addEventListener('click', () => setMode('fill'));
+els.goToFillBtn.addEventListener('click', () => selectRoute('fill', state.topic));
 
 // Fill buttons
 els.fillCheckBtn.addEventListener('click', () => checkFillAnswer(false));
@@ -691,5 +760,6 @@ document.addEventListener('keydown', e => {
   }
 });
 
-// Init on Step 1: Read Theory
-setMode('theory');
+// Init
+populateSidebarCounts();
+selectRoute('theory', 'all');

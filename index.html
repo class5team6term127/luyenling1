@@ -11,12 +11,17 @@
 </head>
 <body>
   <header class="top-bar">
-    <div class="container top-bar-inner">
-      <div class="brand">
-        <span class="brand-badge">LING 1</span>
-        <div>
-          <h1>Linguistics 1 Study Hub</h1>
-          <p class="subtitle">Read Theory → Fill in the Blanks → True / False → Match</p>
+    <div class="top-bar-inner">
+      <div class="brand-left">
+        <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation" title="Menu">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="brand">
+          <span class="brand-badge">LING 1</span>
+          <div>
+            <h1>Linguistics 1 Study Hub</h1>
+            <p class="subtitle">Read Theory → Fill in the Blanks → True / False → Match</p>
+          </div>
         </div>
       </div>
       <div class="stats-pill" id="global-stats">
@@ -25,34 +30,167 @@
     </div>
   </header>
 
-  <main class="container">
-    <!-- Mode & Topic Controls -->
-    <section class="controls-card">
-      <div class="mode-tabs" role="tablist">
-        <button class="mode-btn active" data-mode="theory" role="tab" aria-selected="true">
-          <span class="step-num">1</span> Read Theory
-        </button>
-        <button class="mode-btn" data-mode="fill" role="tab" aria-selected="false">
-          <span class="step-num">2</span> Fill in the Blanks
-        </button>
-        <button class="mode-btn" data-mode="tf" role="tab" aria-selected="false">
-          <span class="step-num">3</span> True / False
-        </button>
-        <button class="mode-btn" data-mode="match" role="tab" aria-selected="false">
-          <span class="step-num">4</span> Match
-        </button>
-      </div>
+  <!-- Mobile backdrop -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
 
-      <div class="filter-row">
-        <div class="topic-pills" id="topic-pills">
-          <button class="pill active" data-topic="all">All Topics</button>
-          <button class="pill" data-topic="phonetics">Phonetics &amp; Phonology</button>
-          <button class="pill" data-topic="morphology">Morphology</button>
-          <button class="pill" data-topic="categories">Word Classes &amp; Categories</button>
-          <button class="pill" data-topic="syntax">Syntax (Phrases &amp; Clauses)</button>
+  <div class="app-shell">
+    <!-- LEFT SIDEBAR NAVIGATION -->
+    <aside class="sidebar" id="sidebar" aria-label="Study sections">
+      <div class="sidebar-label">STUDY ROADMAP</div>
+      <nav class="nav-tree" id="nav-tree">
+        <!-- 1. Read Theory -->
+        <div class="nav-group open active-group" data-mode="theory">
+          <button class="nav-group-btn" data-mode="theory" aria-expanded="true">
+            <span class="nav-group-left">
+              <span class="step-num">1</span>
+              <span class="nav-group-title">Read Theory</span>
+            </span>
+            <span class="nav-arrow" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="nav-sublist">
+            <button class="nav-subitem active" data-mode="theory" data-topic="all">
+              <span>All Modules</span>
+              <span class="count-badge" data-count="theory-all"></span>
+            </button>
+            <button class="nav-subitem" data-mode="theory" data-topic="phonetics">
+              <span>Phonetics &amp; Phonology</span>
+              <span class="count-badge" data-count="theory-phonetics"></span>
+            </button>
+            <button class="nav-subitem" data-mode="theory" data-topic="morphology">
+              <span>Morphology</span>
+              <span class="count-badge" data-count="theory-morphology"></span>
+            </button>
+            <button class="nav-subitem" data-mode="theory" data-topic="categories">
+              <span>Word Classes &amp; Categories</span>
+              <span class="count-badge" data-count="theory-categories"></span>
+            </button>
+            <button class="nav-subitem" data-mode="theory" data-topic="syntax">
+              <span>Syntax (Phrases &amp; Clauses)</span>
+              <span class="count-badge" data-count="theory-syntax"></span>
+            </button>
+          </div>
         </div>
 
-        <div class="action-controls" id="practice-controls">
+        <!-- 2. Fill in the Blanks -->
+        <div class="nav-group" data-mode="fill">
+          <button class="nav-group-btn" data-mode="fill" aria-expanded="false">
+            <span class="nav-group-left">
+              <span class="step-num">2</span>
+              <span class="nav-group-title">Fill in the Blanks</span>
+            </span>
+            <span class="nav-arrow" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="nav-sublist">
+            <button class="nav-subitem sub-all" data-mode="fill" data-topic="all">
+              <span>✦ Practice All (Mixed)</span>
+              <span class="count-badge" data-count="fill-all"></span>
+            </button>
+            <button class="nav-subitem" data-mode="fill" data-topic="phonetics">
+              <span>Phonetics &amp; Phonology</span>
+              <span class="count-badge" data-count="fill-phonetics"></span>
+            </button>
+            <button class="nav-subitem" data-mode="fill" data-topic="morphology">
+              <span>Morphology</span>
+              <span class="count-badge" data-count="fill-morphology"></span>
+            </button>
+            <button class="nav-subitem" data-mode="fill" data-topic="categories">
+              <span>Word Classes &amp; Categories</span>
+              <span class="count-badge" data-count="fill-categories"></span>
+            </button>
+            <button class="nav-subitem" data-mode="fill" data-topic="syntax">
+              <span>Syntax (Phrases &amp; Clauses)</span>
+              <span class="count-badge" data-count="fill-syntax"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. True / False -->
+        <div class="nav-group" data-mode="tf">
+          <button class="nav-group-btn" data-mode="tf" aria-expanded="false">
+            <span class="nav-group-left">
+              <span class="step-num">3</span>
+              <span class="nav-group-title">True / False</span>
+            </span>
+            <span class="nav-arrow" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="nav-sublist">
+            <button class="nav-subitem sub-all" data-mode="tf" data-topic="all">
+              <span>✦ Practice All (Mixed)</span>
+              <span class="count-badge" data-count="tf-all"></span>
+            </button>
+            <button class="nav-subitem" data-mode="tf" data-topic="phonetics">
+              <span>Phonetics &amp; Phonology</span>
+              <span class="count-badge" data-count="tf-phonetics"></span>
+            </button>
+            <button class="nav-subitem" data-mode="tf" data-topic="morphology">
+              <span>Morphology</span>
+              <span class="count-badge" data-count="tf-morphology"></span>
+            </button>
+            <button class="nav-subitem" data-mode="tf" data-topic="categories">
+              <span>Word Classes &amp; Categories</span>
+              <span class="count-badge" data-count="tf-categories"></span>
+            </button>
+            <button class="nav-subitem" data-mode="tf" data-topic="syntax">
+              <span>Syntax (Phrases &amp; Clauses)</span>
+              <span class="count-badge" data-count="tf-syntax"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. Match -->
+        <div class="nav-group" data-mode="match">
+          <button class="nav-group-btn" data-mode="match" aria-expanded="false">
+            <span class="nav-group-left">
+              <span class="step-num">4</span>
+              <span class="nav-group-title">Match</span>
+            </span>
+            <span class="nav-arrow" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="nav-sublist">
+            <button class="nav-subitem sub-all" data-mode="match" data-topic="all">
+              <span>✦ Practice All (Mixed)</span>
+              <span class="count-badge" data-count="match-all"></span>
+            </button>
+            <button class="nav-subitem" data-mode="match" data-topic="phonetics">
+              <span>Phonetics &amp; Phonology</span>
+              <span class="count-badge" data-count="match-phonetics"></span>
+            </button>
+            <button class="nav-subitem" data-mode="match" data-topic="morphology">
+              <span>Morphology</span>
+              <span class="count-badge" data-count="match-morphology"></span>
+            </button>
+            <button class="nav-subitem" data-mode="match" data-topic="categories">
+              <span>Word Classes &amp; Categories</span>
+              <span class="count-badge" data-count="match-categories"></span>
+            </button>
+            <button class="nav-subitem" data-mode="match" data-topic="syntax">
+              <span>Syntax (Phrases &amp; Clauses)</span>
+              <span class="count-badge" data-count="match-syntax"></span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- RIGHT MAIN WORKSPACE -->
+    <main class="main-content">
+      <!-- Context Header & Action Toolbar -->
+      <div class="content-toolbar">
+        <div class="breadcrumb">
+          <span class="crumb-mode" id="crumb-mode">1. Read Theory</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-topic" id="crumb-topic">All Modules</span>
+        </div>
+
+        <div class="action-controls hidden" id="practice-controls">
           <select id="batch-select" class="select-input" title="Number of questions">
             <option value="10">10 questions / round</option>
             <option value="20" selected>20 questions / round</option>
@@ -61,146 +199,146 @@
           <button id="restart-btn" class="btn-outline">Shuffle &amp; Restart</button>
         </div>
 
-        <div class="action-controls hidden" id="theory-controls">
+        <div class="action-controls" id="theory-controls">
           <button id="toggle-all-theory-btn" class="btn-outline">Collapse All</button>
           <button id="go-to-fill-btn" class="btn-primary">Practice Fill-in-Blanks →</button>
         </div>
       </div>
-    </section>
 
-    <!-- 1. READ THEORY SECTION -->
-    <section id="theory-section" class="workspace">
-      <div class="theory-progress-bar">
-        <div class="progress-meta">
-          <span id="theory-progress-text">Reviewed: 0 / 0 modules</span>
-          <span class="theory-tip">Highlighted <span class="kw-sample">keywords</span> are tested in Fill in the Blanks</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="theory-progress-fill" style="width: 0%"></div>
-        </div>
-      </div>
-      <div class="theory-list" id="theory-list"></div>
-    </section>
-
-    <!-- 2. FILL IN THE BLANKS SECTION -->
-    <section id="fill-section" class="workspace hidden">
-      <div class="progress-wrap">
-        <div class="progress-meta">
-          <span id="fill-progress-text">Question 1 of 20</span>
-          <span id="fill-topic-badge" class="topic-tag">Phonetics &amp; Phonology</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="fill-progress-fill" style="width: 0%"></div>
-        </div>
-      </div>
-
-      <div class="quiz-card" id="fill-card">
-        <p class="prompt-label" id="fill-subtopic-label">Fill in the missing key term(s):</p>
-        <div class="fill-sentence" id="fill-sentence"></div>
-
-        <div class="fill-hint-box hidden" id="fill-hint-box"></div>
-
-        <div class="fill-actions" id="fill-actions">
-          <button class="btn-primary" id="fill-check-btn">Check Answer</button>
-          <button class="btn-outline" id="fill-hint-btn">Show Hint</button>
-          <button class="btn-ghost" id="fill-reveal-btn">Reveal Answer</button>
-        </div>
-
-        <div class="feedback-box hidden" id="fill-feedback">
-          <div class="feedback-header" id="fill-feedback-title"></div>
-          <p class="feedback-text" id="fill-explanation"></p>
-          <button class="btn-primary" id="fill-next-btn">Next Question →</button>
-        </div>
-      </div>
-
-      <div class="summary-card hidden" id="fill-summary">
-        <h2>Round Complete!</h2>
-        <div class="summary-score" id="fill-final-score">0 / 0</div>
-        <p class="summary-msg" id="fill-summary-msg"></p>
-        <div class="summary-actions">
-          <button class="btn-primary" id="fill-retry-wrong-btn">Review Mistakes Only</button>
-          <button class="btn-outline" id="fill-new-round-btn">Start New Round</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. TRUE / FALSE SECTION -->
-    <section id="tf-section" class="workspace hidden">
-      <div class="progress-wrap">
-        <div class="progress-meta">
-          <span id="tf-progress-text">Question 1 of 20</span>
-          <span id="tf-topic-badge" class="topic-tag">Phonetics &amp; Phonology</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="tf-progress-fill" style="width: 0%"></div>
-        </div>
-      </div>
-
-      <div class="quiz-card" id="tf-card">
-        <p class="prompt-label">Indicate whether the following statement is True or False (Shortcuts: T / F / Enter):</p>
-        <h2 class="statement-text" id="tf-statement">Loading statement...</h2>
-
-        <div class="tf-buttons">
-          <button class="tf-choice" id="btn-true" data-answer="true">TRUE</button>
-          <button class="tf-choice" id="btn-false" data-answer="false">FALSE</button>
-        </div>
-
-        <div class="feedback-box hidden" id="tf-feedback">
-          <div class="feedback-header" id="tf-feedback-title"></div>
-          <p class="feedback-text" id="tf-explanation"></p>
-          <button class="btn-primary" id="tf-next-btn">Next Statement →</button>
-        </div>
-      </div>
-
-      <div class="summary-card hidden" id="tf-summary">
-        <h2>Round Complete!</h2>
-        <div class="summary-score" id="tf-final-score">0 / 0</div>
-        <p class="summary-msg" id="tf-summary-msg"></p>
-        <div class="summary-actions">
-          <button class="btn-primary" id="tf-retry-wrong-btn">Review Mistakes Only</button>
-          <button class="btn-outline" id="tf-new-round-btn">Start New Round</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. MATCHING SECTION -->
-    <section id="match-section" class="workspace hidden">
-      <div class="progress-wrap">
-        <div class="progress-meta">
-          <span id="match-round-text">Round 1</span>
-          <span id="match-status-text">Matched: 0 / 6 • Mistakes: 0</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="match-progress-fill" style="width: 0%"></div>
-        </div>
-      </div>
-
-      <div class="quiz-card">
-        <p class="prompt-label">Match each linguistic term on the left with its correct definition on the right:</p>
-        <div class="match-grid">
-          <div class="match-col">
-            <h3 class="col-title">Terms</h3>
-            <div class="match-list" id="terms-list"></div>
+      <!-- 1. READ THEORY SECTION -->
+      <section id="theory-section" class="workspace">
+        <div class="theory-progress-bar">
+          <div class="progress-meta">
+            <span id="theory-progress-text">Reviewed: 0 / 0 modules</span>
+            <span class="theory-tip">Highlighted <span class="kw-sample">keywords</span> are tested in Fill in the Blanks</span>
           </div>
-          <div class="match-col">
-            <h3 class="col-title">Definitions</h3>
-            <div class="match-list" id="defs-list"></div>
+          <div class="progress-track">
+            <div class="progress-fill" id="theory-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="theory-list" id="theory-list"></div>
+      </section>
+
+      <!-- 2. FILL IN THE BLANKS SECTION -->
+      <section id="fill-section" class="workspace hidden">
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="fill-progress-text">Question 1 of 20</span>
+            <span id="fill-topic-badge" class="topic-tag">Phonetics &amp; Phonology</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="fill-progress-fill" style="width: 0%"></div>
           </div>
         </div>
 
-        <div class="match-footer hidden" id="match-round-complete">
-          <div class="round-done-banner">
-            <span id="match-done-msg">Great job! All pairs matched.</span>
-            <button class="btn-primary" id="match-next-round-btn">Next Set of Pairs →</button>
+        <div class="quiz-card" id="fill-card">
+          <p class="prompt-label" id="fill-subtopic-label">Fill in the missing key term(s):</p>
+          <div class="fill-sentence" id="fill-sentence"></div>
+
+          <div class="fill-hint-box hidden" id="fill-hint-box"></div>
+
+          <div class="fill-actions" id="fill-actions">
+            <button class="btn-primary" id="fill-check-btn">Check Answer</button>
+            <button class="btn-outline" id="fill-hint-btn">Show Hint</button>
+            <button class="btn-ghost" id="fill-reveal-btn">Reveal Answer</button>
+          </div>
+
+          <div class="feedback-box hidden" id="fill-feedback">
+            <div class="feedback-header" id="fill-feedback-title"></div>
+            <p class="feedback-text" id="fill-explanation"></p>
+            <button class="btn-primary" id="fill-next-btn">Next Question →</button>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
 
-  <footer class="footer">
-    <p>Introduction to Linguistics 1 • ULIS – VNU Study &amp; Practice Hub</p>
-  </footer>
+        <div class="summary-card hidden" id="fill-summary">
+          <h2>Round Complete!</h2>
+          <div class="summary-score" id="fill-final-score">0 / 0</div>
+          <p class="summary-msg" id="fill-summary-msg"></p>
+          <div class="summary-actions">
+            <button class="btn-primary" id="fill-retry-wrong-btn">Review Mistakes Only</button>
+            <button class="btn-outline" id="fill-new-round-btn">Start New Round</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. TRUE / FALSE SECTION -->
+      <section id="tf-section" class="workspace hidden">
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="tf-progress-text">Question 1 of 20</span>
+            <span id="tf-topic-badge" class="topic-tag">Phonetics &amp; Phonology</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="tf-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="quiz-card" id="tf-card">
+          <p class="prompt-label">Indicate whether the following statement is True or False (Shortcuts: T / F / Enter):</p>
+          <h2 class="statement-text" id="tf-statement">Loading statement...</h2>
+
+          <div class="tf-buttons">
+            <button class="tf-choice" id="btn-true" data-answer="true">TRUE</button>
+            <button class="tf-choice" id="btn-false" data-answer="false">FALSE</button>
+          </div>
+
+          <div class="feedback-box hidden" id="tf-feedback">
+            <div class="feedback-header" id="tf-feedback-title"></div>
+            <p class="feedback-text" id="tf-explanation"></p>
+            <button class="btn-primary" id="tf-next-btn">Next Statement →</button>
+          </div>
+        </div>
+
+        <div class="summary-card hidden" id="tf-summary">
+          <h2>Round Complete!</h2>
+          <div class="summary-score" id="tf-final-score">0 / 0</div>
+          <p class="summary-msg" id="tf-summary-msg"></p>
+          <div class="summary-actions">
+            <button class="btn-primary" id="tf-retry-wrong-btn">Review Mistakes Only</button>
+            <button class="btn-outline" id="tf-new-round-btn">Start New Round</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. MATCHING SECTION -->
+      <section id="match-section" class="workspace hidden">
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="match-round-text">Round 1</span>
+            <span id="match-status-text">Matched: 0 / 6 • Mistakes: 0</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="match-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="prompt-label">Match each linguistic term on the left with its correct definition on the right:</p>
+          <div class="match-grid">
+            <div class="match-col">
+              <h3 class="col-title">Terms</h3>
+              <div class="match-list" id="terms-list"></div>
+            </div>
+            <div class="match-col">
+              <h3 class="col-title">Definitions</h3>
+              <div class="match-list" id="defs-list"></div>
+            </div>
+          </div>
+
+          <div class="match-footer hidden" id="match-round-complete">
+            <div class="round-done-banner">
+              <span id="match-done-msg">Great job! All pairs matched.</span>
+              <button class="btn-primary" id="match-next-round-btn">Next Set of Pairs →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>Introduction to Linguistics 1 • ULIS – VNU Study &amp; Practice Hub</p>
+      </footer>
+    </main>
+  </div>
 
   <script src="data.js"></script>
   <script src="app.js"></script>
